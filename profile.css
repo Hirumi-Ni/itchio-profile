@@ -406,13 +406,16 @@ body #wrapper {
     85% 12px, 99% 12px, 100% 17px,
     100% 100%, 0 100%
   );
-  --d: calc(var(--cart-w) * 0.14); /* true 3D cartridge thickness (~38px) */
+  --d: calc(var(--cart-w) * 0.19); /* thicker 3D cartridge extrusion */
 
   z-index: 1;
   overflow: visible !important;
   background: transparent !important;
+  filter: none !important;
+  clip-path: none !important;
+  contain: none !important;
   pointer-events: auto;
-  transform-style: preserve-3d;
+  transform-style: preserve-3d !important;
   transform-origin: 50% 50%;
   transform: perspective(950px) rotateY(-20deg);
   transition:
@@ -420,81 +423,82 @@ body #wrapper {
     transform 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 
-/* True 3D right outer side wall (aligns ridges, bevel & clamshell seam in perspective) */
+/* Outer right side wall (top bevel + horizontal grooves only, no vertical line) */
 #wrapper .game_thumb::before {
   content: "";
+  display: block;
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(100% - 0.5px);
+  left: calc(99.6% - 0.5px);
   width: var(--d);
   z-index: 0;
   pointer-events: none;
-  backface-visibility: hidden;
+  backface-visibility: visible;
   background:
-    /* 1. Matching horizontal grip grooves wrapping onto the side */
+    /* 1. Horizontal grip grooves aligned with front wing */
     repeating-linear-gradient(
       rgba(22, 32, 58, 0.85) 0 2px,
-      rgba(195, 212, 245, 0.36) 2px 3px,
+      rgba(195, 212, 245, 0.38) 2px 3px,
       transparent 3px 24%
     ) 0 65% / 100% 60% no-repeat,
-    /* 2. Top chamfer bevel + 1px highlight ridge aligned to y=12..18px */
-    linear-gradient(
-      180deg,
-      #8ea1c9 0 5px,
-      #b7c9ec 5px 6px,
-      transparent 6px
-    ) 0 12px / 100% 100% no-repeat,
-    /* 3. Centered clamshell parting seam + shaded side depth */
+    /* 2. Smooth front-to-back depth shading (no vertical seam) */
     linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.08) 0 2px,
-      transparent 2px 46%,
-      rgba(18, 25, 46, 0.72) 46% 52%,
-      rgba(204, 221, 255, 0.32) 52% 56%,
-      rgba(12, 18, 36, 0.18) 56% 90%,
-      rgba(12, 18, 36, 0.48) 100%
-    ),
-    /* 4. Base shaded plastic body matching the front vertical gradient */
-    linear-gradient(180deg, #6879a3 0%, #4e5f87 100%);
-  box-shadow: inset 0 -4px #28334f;
-  clip-path: inset(16px 0 0 0);
+      rgba(255, 255, 255, 0.08) 0%,
+      transparent 22%,
+      rgba(12, 18, 36, 0.36) 100%
+    ) 0 12px / 100% calc(100% - 12px) no-repeat,
+    /* 3. Transparent above y=12px, chamfer bevel 12..18px, body + bottom lip */
+    linear-gradient(
+      180deg,
+      transparent 0 12px,
+      #9cb0d8 12px 17px,
+      #c4d5f5 17px 18px,
+      #6879a3 18px,
+      #4e5f87 calc(100% - 4px),
+      #28334f calc(100% - 4px) 100%
+    );
   transform-origin: 0 50%;
-  transform: rotateY(90deg);
+  transform: translateZ(0.5px) rotateY(90deg);
   transition: opacity 0.18s ease;
 }
 
-/* True 3D right wall of the raised center crown (x=85%, y=4.5..13px) */
+/* Raised center crown right side wall (full height y=0..13px, no vertical line) */
 #wrapper .game_thumb::after {
   content: "";
+  display: block;
   position: absolute;
-  top: 4.5px;
-  left: calc(85% - 0.5px);
+  top: 0;
+  left: calc(84.6% - 0.5px);
   width: var(--d);
-  height: 8.5px;
+  height: 13px;
   z-index: 0;
   pointer-events: none;
-  backface-visibility: hidden;
+  backface-visibility: visible;
   background:
-    linear-gradient(180deg, #b5c6e8 0 1.5px, transparent 1.5px),
     linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.08) 0 2px,
-      transparent 2px 46%,
-      rgba(18, 25, 46, 0.72) 46% 52%,
-      rgba(204, 221, 255, 0.32) 52% 56%,
-      rgba(12, 18, 36, 0.18) 56% 90%,
-      rgba(12, 18, 36, 0.48) 100%
+      rgba(255, 255, 255, 0.08) 0%,
+      transparent 25%,
+      rgba(12, 18, 36, 0.36) 100%
     ),
-    linear-gradient(180deg, #7485b0 0%, #586991 100%);
+    linear-gradient(
+      180deg,
+      #a6bae0 0 5px,
+      #cddcff 5px 6px,
+      #6879a3 6px,
+      #586991 100%
+    );
   transform-origin: 0 50%;
-  transform: rotateY(90deg);
+  transform: translateZ(0.5px) rotateY(90deg);
   transition: opacity 0.18s ease;
 }
 
 #wrapper .game_thumb > a {
   display: block;
   z-index: 1;
+  transform: translateZ(0.5px);
   --g: linear-gradient(#abd 5px, #cdf 0 6px, #8f9ec4 0, #78b);
   padding: 6px 19% 72px;
   background:
