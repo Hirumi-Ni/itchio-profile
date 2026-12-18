@@ -370,7 +370,15 @@ body #wrapper {
   width: var(--cart-w);
   justify-self: start;
   z-index: 1;
-  background: transparent !important;
+  padding-bottom: 10px;
+  margin-bottom: -10px;
+  background:
+    /* Tight contact shadow along the lower-right base on the shelf */
+    radial-gradient(ellipse 46% 45% at 57% 50%, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.5) 50%, transparent 100%)
+      0 calc(100% - 3px) / 100% 10px no-repeat,
+    /* Softer shadow reaching under the slightly higher left base */
+    radial-gradient(ellipse 42% 48% at 44% 50%, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.3) 52%, transparent 100%)
+      0 calc(100% - 7px) / 100% 12px no-repeat !important;
   pointer-events: none;
 }
 
@@ -430,8 +438,8 @@ body #wrapper {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(99.6% - 0.5px);
-  width: var(--d);
+  left: 99%;
+  width: calc(var(--d) + var(--cart-w) * 0.05);
   z-index: 0;
   pointer-events: none;
   backface-visibility: visible;
@@ -442,14 +450,14 @@ body #wrapper {
       rgba(195, 212, 245, 0.38) 2px 3px,
       transparent 3px 24%
     ) 0 65% / 100% 60% no-repeat,
-    /* 2. Smooth front-to-back depth shading (no vertical seam) */
+    /* 2. Smooth front-to-back depth shading */
     linear-gradient(
       90deg,
       rgba(255, 255, 255, 0.08) 0%,
       transparent 22%,
       rgba(12, 18, 36, 0.36) 100%
     ) 0 12px / 100% calc(100% - 12px) no-repeat,
-    /* 3. Transparent above y=12px, chamfer bevel 12..18px, body + bottom lip */
+    /* 3. Chamfer bevel 12..18px, body + bottom lip */
     linear-gradient(
       180deg,
       transparent 0 12px,
@@ -459,19 +467,20 @@ body #wrapper {
       #4e5f87 calc(100% - 4px),
       #28334f calc(100% - 4px) 100%
     );
+  clip-path: polygon(0 12px, var(--d) 12px, 100% 17px, 100% 100%, 0 100%);
   transform-origin: 0 50%;
-  transform: translateZ(0.5px) rotateY(90deg);
+  transform: translateZ(0.3px) rotateY(90deg);
   transition: opacity 0.18s ease;
 }
 
-/* Raised center crown right side wall (full height y=0..13px, no vertical line) */
+/* Raised center crown right side wall (flush with crown chamfer + angled back corner) */
 #wrapper .game_thumb::after {
   content: "";
   display: block;
   position: absolute;
   top: 0;
-  left: calc(84.6% - 0.5px);
-  width: var(--d);
+  left: 84%;
+  width: calc(var(--d) + var(--cart-w) * 0.044);
   height: 13px;
   z-index: 0;
   pointer-events: none;
@@ -490,15 +499,16 @@ body #wrapper {
       #6879a3 6px,
       #586991 100%
     );
+  clip-path: polygon(0 0, var(--d) 0, 100% 5px, 100% 100%, 0 100%);
   transform-origin: 0 50%;
-  transform: translateZ(0.5px) rotateY(90deg);
+  transform: translateZ(0.3px) rotateY(90deg);
   transition: opacity 0.18s ease;
 }
 
 #wrapper .game_thumb > a {
   display: block;
   z-index: 1;
-  transform: translateZ(0.5px);
+  transform: translateZ(0.8px);
   --g: linear-gradient(#abd 5px, #cdf 0 6px, #8f9ec4 0, #78b);
   padding: 6px 19% 72px;
   background:
@@ -902,6 +912,9 @@ body #wrapper {
 #wrapper .user_game_grid > .game_cell:hover,
 #wrapper .user_game_grid > .game_cell:focus-within {
   z-index: 30 !important;
+  background:
+    radial-gradient(ellipse 42% 45% at 50% 50%, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.18) 55%, transparent 100%)
+      0 calc(100% - 3px) / 100% 10px no-repeat !important;
   pointer-events: auto;
 }
 
@@ -980,6 +993,9 @@ body #wrapper {
   }
   #wrapper .user_game_grid > .game_cell {
     width: auto;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    background: transparent !important;
     pointer-events: auto;
   }
   #wrapper .game_thumb {
