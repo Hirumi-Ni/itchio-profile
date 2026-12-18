@@ -1,0 +1,901 @@
+/* ===================================================================
+   1. WALLPAPER, BASE COLORS & OVERFLOW GUARD
+   =================================================================== */
+body,
+#wrapper {
+  background: linear-gradient(90deg, #485548 50%, #526052 0) 0 / 36px !important;
+  color: #fed;
+  overflow-x: clip;
+  z-index: 0;
+}
+
+#wrapper a {
+  color: #fb6;
+}
+#wrapper a:hover {
+  color: #fd9;
+}
+:focus-visible {
+  outline: 2px solid #c94;
+}
+
+#wrapper,
+.profile_column,
+.game_cell,
+.game_thumb,
+.game_thumb :is(a, img),
+.game_cell_data {
+  position: relative;
+}
+
+/* ===================================================================
+   2. HEADER
+   =================================================================== */
+#profile_header,
+#wrapper .profile_column {
+  margin: 0 0 22px;
+  padding: 0 !important;
+}
+
+#profile_header {
+  background: #261a12 !important;
+  border-bottom: 4px solid #c94;
+  text-align: center;
+}
+
+#profile_header h1 {
+  margin: 0;
+  padding: 18px;
+  color: #fed !important;
+}
+
+.game_thumb img {
+  display: block;
+  width: 100%;
+}
+
+/* ===================================================================
+   3. BIO PLAQUE & FULL-WIDTH WOODEN RAIL
+   =================================================================== */
+#wrapper .profile_column {
+  display: grid;
+  background: #f5eedc !important;
+  color: #321;
+  border: 5px solid;
+  border-color: #532 #421 #321;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 4px 6px #2105,
+    0 -2px #a75,
+    0 -6px #753,
+    0 3px #210,
+    0 9px 16px #0009;
+}
+
+.profile_column::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0 -50vw;
+  margin: auto;
+  height: 52px;
+  z-index: -1;
+  background: #321;
+  box-shadow:
+    inset 0 3px #643,
+    inset 0 -3px #110,
+    0 8px 14px #0008;
+}
+
+#wrapper .user_profile {
+  order: -1;
+  margin: 0;
+  padding: 0;
+}
+
+.custom-b {
+  display: grid;
+  grid: auto / 1fr 1.5fr 180px;
+}
+
+.custom-b > div {
+  display: grid;
+  align-content: center;
+  padding: 16px;
+}
+
+.custom-i h3 {
+  margin: 0 0 6px;
+}
+.custom-i p {
+  margin: 0;
+}
+.custom-s {
+  border-left: 1px solid #cba;
+}
+.custom-a {
+  justify-items: center;
+  gap: 6px;
+  background: #261a12;
+  color: #cba;
+  border-left: 2px solid #c94;
+}
+.custom-a img {
+  width: 108px;
+}
+.custom-r {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  color: #754;
+}
+.custom-r + .custom-r {
+  border-top: 1px solid #dcb;
+}
+.custom-r > div + div {
+  color: #321;
+  text-align: right;
+}
+
+#wrapper .user_links {
+  display: flex;
+  margin: 0;
+  padding: 8px 16px;
+  background: #edc;
+  border-top: 2px solid #dca;
+  flex-flow: wrap;
+  gap: 6px 18px;
+}
+.link_group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#wrapper .user_links a {
+  color: #321;
+  text-decoration: none;
+  border-bottom: 2px solid #c94;
+}
+#wrapper .user_links a:hover {
+  color: #a42;
+  border-color: #a42;
+}
+
+@media (max-width: 680px) {
+  .custom-b {
+    grid: auto / 1fr;
+  }
+  .custom-s {
+    border: 0;
+    border-top: 1px solid #cba;
+  }
+  .custom-a {
+    border: 0;
+    border-top: 2px solid #c94;
+  }
+}
+
+/* ===================================================================
+   4. ESPRESSO WOOD CABINET + MULTI-SHELF 4-PER-ROW STACKED RACK
+   =================================================================== */
+#wrapper .game_column {
+  margin-top: 12px;
+  border: 12px solid #321;
+  background: linear-gradient(90deg, #111 2px, #321 0 3px, #261a12 0) 0 / 28px !important;
+  box-shadow:
+    inset 0 -9px #532,
+    inset 0 16px 14px #0009,
+    0 -2px #a75,
+    0 -12px #753,
+    0 12px 22px #0008;
+  padding: 19px 14px 30px !important;
+  overflow: hidden;
+}
+
+#wrapper .user_game_grid {
+  /* --- Quick tuning knobs --- */
+  --cart-w: 276px;    /* full cartridge width */
+  --vis: 192px;       /* visible step per cartridge (overlap = 84px) */
+  --lift: -22px;      /* how high the hovered cartridge pulls up */
+  --row-gap: 72px;    /* vertical gap between shelf rows */
+  --pad-top: 40px;    /* headroom above top shelf for lifted cartridge */
+  --pad-bottom: 92px; /* space below bottom shelf for tags/cards */
+  --side-pad: 16px;   /* minimum margin on both sides of centered stack */
+
+  /* --- Auto-calculated shelf geometry (6px top + 46.5% cover + 72px bottom) --- */
+  --cart-h: calc(var(--cart-w) * 0.465 + 78px);
+  --row-h: calc(var(--cart-h) + var(--row-gap));
+
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(4, var(--vis));
+  justify-content: center;
+  align-items: start;
+  gap: var(--row-gap) 0;
+  padding:
+    var(--pad-top)
+    calc(var(--side-pad) + var(--cart-w) - var(--vis))
+    var(--pad-bottom)
+    var(--side-pad);
+}
+
+@media (max-width: 1020px) {
+  #wrapper .user_game_grid {
+    --cart-w: 224px;
+    --vis: 154px;
+    --row-gap: 68px;
+  }
+}
+
+@media (max-width: 760px) {
+  #wrapper .user_game_grid {
+    --cart-w: 192px;
+    --vis: 132px;
+    --row-gap: 68px;
+  }
+}
+
+/* Repeating deeper wooden shelf plank per row behind all cartridges */
+#wrapper .user_game_grid::before {
+  content: "";
+  position: absolute;
+  left: -100vw;
+  right: -100vw;
+  top: calc(var(--pad-top) + var(--cart-h) - 18px);
+  bottom: calc(var(--pad-bottom) - 44px);
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    #3f281a 0,
+    #532 5px 24px,
+    #643 24px 27px,
+    #321 27px 41px,
+    #000 41px 45px,
+    rgba(0, 0, 0, 0.6) 45px,
+    transparent 62px,
+    transparent var(--row-h)
+  );
+}
+
+#wrapper .user_game_grid > .game_cell {
+  width: var(--cart-w);
+  justify-self: start;
+  z-index: 1;
+  background: transparent !important;
+  pointer-events: none;
+}
+
+/* Descending z-index: left is always in front of right, ignoring hidden DOM gaps */
+#wrapper .user_game_grid > .game_cell:nth-child(1)  { z-index: 20; }
+#wrapper .user_game_grid > .game_cell:nth-child(2)  { z-index: 19; }
+#wrapper .user_game_grid > .game_cell:nth-child(3)  { z-index: 18; }
+#wrapper .user_game_grid > .game_cell:nth-child(4)  { z-index: 17; }
+#wrapper .user_game_grid > .game_cell:nth-child(5)  { z-index: 16; }
+#wrapper .user_game_grid > .game_cell:nth-child(6)  { z-index: 15; }
+#wrapper .user_game_grid > .game_cell:nth-child(7)  { z-index: 14; }
+#wrapper .user_game_grid > .game_cell:nth-child(8)  { z-index: 13; }
+#wrapper .user_game_grid > .game_cell:nth-child(9)  { z-index: 12; }
+#wrapper .user_game_grid > .game_cell:nth-child(10) { z-index: 11; }
+#wrapper .user_game_grid > .game_cell:nth-child(11) { z-index: 10; }
+#wrapper .user_game_grid > .game_cell:nth-child(12) { z-index: 9; }
+#wrapper .user_game_grid > .game_cell:nth-child(13) { z-index: 8; }
+#wrapper .user_game_grid > .game_cell:nth-child(14) { z-index: 7; }
+#wrapper .user_game_grid > .game_cell:nth-child(15) { z-index: 6; }
+#wrapper .user_game_grid > .game_cell:nth-child(16) { z-index: 5; }
+#wrapper .user_game_grid > .game_cell:nth-child(17) { z-index: 4; }
+#wrapper .user_game_grid > .game_cell:nth-child(18) { z-index: 3; }
+#wrapper .user_game_grid > .game_cell:nth-child(19) { z-index: 2; }
+#wrapper .user_game_grid > .game_cell:nth-child(20) { z-index: 1; }
+
+/* ===================================================================
+   5. TALLER #8f9ec4 SNES CARTRIDGES + FLATTER OPEN-BOTTOM RECESS
+   =================================================================== */
+#wrapper .game_thumb {
+  z-index: 1;
+  background: transparent !important;
+  pointer-events: auto;
+  filter:
+    drop-shadow(3px 1px 2px rgba(0, 0, 0, 0.7))
+    drop-shadow(8px 4px 6px rgba(0, 0, 0, 0.5));
+  transition:
+    translate 0.28s cubic-bezier(0.2, 1.4, 0.4, 1),
+    filter 0.25s ease;
+}
+
+#wrapper .game_thumb > a {
+  display: block;
+  --g: linear-gradient(#abd 5px, #cdf 0 6px, #8f9ec4 0, #78b);
+  padding: 6px 19% 72px;
+  background:
+    var(--g) 50% / 72% no-repeat,
+    repeating-linear-gradient(#457 0 2px, #cdf4 0 3px, #0000 0 24%) 0 65% / 100% 60% no-repeat,
+    var(--g) 0 12px !important;
+  box-shadow: inset 0 -4px #457;
+  clip-path: polygon(
+    0 17px, 1% 12px, 15% 12px,
+    15% 5px, 16% 0, 84% 0, 85% 5px,
+    85% 12px, 99% 12px, 100% 17px,
+    100% 100%, 0 100%
+  );
+}
+
+.game_thumb > a::before,
+.game_thumb > a::after,
+.game_cell_data::before,
+.game_cell_data::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.game_thumb > a::before {
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #2354 14%,
+    #457 0 15%,
+    #cdf 0 16%,
+    #0000 0 84%,
+    #cdf 0 85%,
+    #457 0 86%,
+    #2354 0
+  );
+}
+
+/* Flatter 3-part SNES recess running cleanly off the bottom edge with no bottom stroke */
+.game_thumb > a::after {
+  inset: auto 17% 0;
+  height: 61px;
+  border: 1px solid;
+  border-color: #2f3b5a #4b5c82 transparent #4b5c82;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  background:
+    linear-gradient(180deg, rgba(18, 28, 52, 0.34) 0, rgba(32, 46, 80, 0.08) 7px, transparent 16px),
+    linear-gradient(180deg, transparent 0 42%, rgba(119, 135, 175, 0.6) 62%, rgba(119, 136, 187, 0.92) 78%, #78b 100%),
+    linear-gradient(
+      90deg,
+      transparent 0 33%,
+      #3d4f7888 33.4% 34.4%,
+      #cdf4 34.4% 35.2%,
+      transparent 36% 64%,
+      #cdf4 64.8% 65.6%,
+      #3d4f7888 65.6% 66.6%,
+      transparent 67%
+    ),
+    linear-gradient(180deg, #6b7ba4 0, #7888b2 35%, #7e8eb8 65%, #78b 100%) 50% 0 / 32% 100% no-repeat,
+    linear-gradient(180deg, #7484ac 0, #7b8bb3 45%, #78b 100%);
+  box-shadow:
+    inset 2px 0 3px -1px #2355,
+    inset -2px 0 3px -1px #2355,
+    0 -1px 0 #cdf4;
+}
+
+.game_thumb img {
+  box-sizing: border-box;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #111;
+  border: 2px solid #111;
+  border-radius: 0 0 4px 4px;
+  box-shadow:
+    0 -1px #555,
+    0 -6px #333,
+    0 1px #cdf;
+}
+
+/* ===================================================================
+   6. OVERLAPPING HANG TAG + SPLIT TWINE LOOP + EMOJI STICKERS
+   =================================================================== */
+#wrapper .user_game_grid > .game_cell {
+  --tag-w: 148px;  /* compact portrait tag width */
+  --tag-ov: 26px;  /* how far the tag overlaps the cartridge wing */
+  --tag-top: 30px; /* drop from cartridge top to tag top */
+  --span: calc(var(--tag-w) * 0.5 - var(--tag-ov));
+  --gs-top: 8px;   /* default sticker offset from cartridge top (inside bezel) */
+  --gs: 40px;      /* default sticker diameter */
+  --gx: 0px;       /* per-game horizontal nudge (+ moves left over cover) */
+  --gy: 0px;       /* per-game vertical nudge (+ moves down) */
+  --gr: 18deg;     /* curl position (0=bot-left, 45=left, -90=bot-right, -135=right, -180=top-right) */
+  --er: 0deg;      /* independent emoji tilt so icons stay upright */
+  --tilt: -5.5deg; /* gentle outward tag swing (Cols 1 & 2) */
+  --gc: #6b7d9e;   /* fallback flat sticker color */
+  --gt: #fff;      /* fallback text color (used on mobile pill) */
+  --gi: "\1F3AE";  /* fallback emoji (Other: 🎮) */
+}
+
+@media (max-width: 1020px) {
+  #wrapper .user_game_grid > .game_cell {
+    --tag-w: 138px;
+    --tag-ov: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  #wrapper .user_game_grid > .game_cell {
+    --tag-w: 130px;
+    --tag-ov: 16px;
+  }
+}
+
+/* --- Per-game colors, emojis, varied curl angles (--gr) & emoji tilts (--er) --- */
+#wrapper .game_cell[data-game_id="5598656"] { --gc: #b83b3b; --gt: #fff5ea; --gi: "\1F0CF";     --gx: 2px; --gy: 0px;  --gr: -128deg; --er: -12deg; --gs: 40px; } /* Card Game 🃏: Double Trouble */
+#wrapper .game_cell[data-game_id="5525012"] { --gc: #30628a; --gt: #eefaff; --gi: "\1F9E9";     --gx: 4px; --gy: 2px;  --gr: 68deg;   --er: 14deg;  --gs: 38px; } /* Puzzle 🧩: Kibo */
+#wrapper .game_cell[data-game_id="5380574"] { --gc: #b83b3b; --gt: #fff5ea; --gi: "\1F0CF";     --gx: 4px; --gy: 14px; --gr: -8deg;   --er: -16deg; --gs: 39px; } /* Card Game 🃏: Pandemonium */
+#wrapper .game_cell[data-game_id="5296306"] { --gc: #8a5fa8; --gt: #faf0ff; --gi: "\1F9D9";     --gx: 8px; --gy: 2px;  --gr: -142deg; --er: 8deg;   --gs: 40px; } /* Role Playing 🧙: Rekindle */
+#wrapper .game_cell[data-game_id="5135854"] { --gc: #72b07d; --gt: #162619; --gi: "\265F\FE0F"; --gx: 4px; --gy: 18px; --gr: -92deg;  --er: 10deg;  --gs: 40px; } /* Strategy ♟️: Leaf Me Warm */
+#wrapper .game_cell[data-game_id="4964542"] { --gc: #c46822; --gt: #fff7eb; --gi: "\2694\FE0F"; --gx: 8px; --gy: 4px;  --gr: 28deg;   --er: -14deg; --gs: 40px; } /* Fighting ⚔️: One Last Run */
+#wrapper .game_cell[data-game_id="4964419"] { --gc: #5a4294; --gt: #f5efff; --gi: "\1F3AF";     --gx: 2px; --gy: 22px; --gr: -162deg; --er: 12deg;  --gs: 38px; } /* Shooter 🎯: Orbital Knockout */
+#wrapper .game_cell[data-game_id="4944596"] { --gc: #4a6050; --gt: #f4f7e8; --gi: "\1F525";     --gx: 4px; --gy: 0px;  --gr: -82deg;  --er: -8deg;  --gs: 39px; } /* Survival 🔥: A Pact For Sheep */
+#wrapper .game_cell[data-game_id="4741906"] { --gc: #4c6275; --gt: #f0f6fa; --gi: "\1F3D7\FE0F"; --gx: 6px; --gy: 8px;  --gr: 52deg;   --er: 14deg;  --gs: 40px; } /* Simulation 🏗️: Clash on Delivery */
+#wrapper .game_cell[data-game_id="4373445"] { --gc: #2f648f; --gt: #eef7ff; --gi: "\1F5FA\FE0F"; --gx: 4px; --gy: 6px;  --gr: -22deg;  --er: -10deg; --gs: 40px; } /* Adventure 🗺️: Borderline */
+
+/* Remaining itch.io genre emoji codes (for future games):
+   Action: "\1F4A5" (💥) | Educational: "\1F4DA" (📚) | Interactive Fiction: "\2712\FE0F" (✒️)
+   Platformer: "\1F3C3" (🏃) | Racing: "\1F3C1" (🏁) | Rhythm: "\1F3B5" (🎵)
+   Sports: "\26BD\FE0F" (⚽) | Visual Novel: "\1F4AC" (💬) | Other: "\1F3AE" (🎮) */
+
+/* Back twine strand: darker brown, no stroke, sits BEHIND the manila tag (z-index: 2 < 5) */
+#wrapper .user_game_grid > .game_cell::after {
+  --tw-b:
+    transparent calc(100% - 2px),
+    #6b472a calc(100% - 1.5px) calc(100% + 1.5px),
+    transparent calc(100% + 2px);
+
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  top: calc(var(--tag-top) - 17px);
+  left: calc(100% - 4px);
+  width: calc(var(--span) + 8px);
+  height: 33px;
+  background: radial-gradient(ellipse calc(var(--span) * 1.246) 62px at calc(100% - 4px) -33px, var(--tw-b));
+  clip-path: inset(1px 4px 0 4px);
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 0;
+  transition:
+    opacity 0.16s ease,
+    translate 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* Right-side compact tag overlapping cartridge wing (Cols 1 & 2 default) */
+#wrapper .game_cell_data {
+  position: absolute;
+  box-sizing: border-box;
+  top: var(--tag-top);
+  left: calc(100% - var(--tag-ov));
+  right: auto;
+  width: var(--tag-w);
+  min-height: 0;
+  margin: 0;
+  padding: 28px 11px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border: 0;
+  background: transparent !important;
+  z-index: 5;
+  pointer-events: none;
+  transform-origin: calc(var(--tag-w) * 0.5) 12px;
+  translate: 0 0;
+  rotate: 0deg;
+  transition:
+    translate 0.28s cubic-bezier(0.2, 1.4, 0.4, 1),
+    rotate 0.34s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+/* Front twine strand: warm kraft tan, no stroke, arches OVER the front into grommet */
+#wrapper .game_cell_data::before {
+  --tw-f:
+    transparent calc(100% - 2px),
+    #c4965f calc(100% - 1.5px) calc(100% + 1.5px),
+    transparent calc(100% + 2px);
+
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  top: -17px;
+  left: calc(var(--tag-ov) - 4px);
+  width: calc(var(--span) + 8px);
+  height: 33px;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse calc(var(--span) * 1.246) 62px at 4px 66px, var(--tw-f));
+  clip-path: inset(1px 4px 0 4px);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: calc(100% - 4px) calc(100% - 4px);
+  opacity: 0;
+  rotate: 0deg;
+  transition:
+    opacity 0.16s ease,
+    rotate 0.34s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+/* Compact chamfered manila tag + brass grommet + bottom tear-line */
+#wrapper .game_cell_data::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 3.5px at 50% 12px, #261a12 0 3.5px, #9e732b 3.5px 5.5px, #e3c275 5.5px 7px, transparent 7.5px),
+    repeating-linear-gradient(90deg, #bba47e 0 4px, transparent 4px 7px) 50% calc(100% - 7px) / 80% 1px no-repeat,
+    linear-gradient(180deg, #f3e8d0 0%, #e6d5b2 100%);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%, 0 18px);
+  filter: drop-shadow(4px 7px 8px rgba(0, 0, 0, 0.55));
+  opacity: 0;
+  translate: 0 -6px;
+  transition: opacity 0.14s ease, translate 0.2s ease;
+}
+
+/* Hide tag contents at rest while leaving .game_genre sticker visible */
+#wrapper .game_cell_data > :not(.game_genre) {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  translate: 0 -6px;
+  transition: opacity 0.14s ease, translate 0.2s ease;
+}
+
+/* Compact title inside the price tag */
+#wrapper .game_title {
+  position: static;
+  inset: auto;
+  height: auto;
+  display: block;
+  margin: 0 0 5px;
+  padding: 0 0 4px;
+  background: none;
+  border: 0;
+  border-bottom: 1px dashed #bfa882;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
+  transform: none;
+}
+
+#wrapper .game_title a {
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
+  color: #2a1d0f;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+#wrapper .game_title a:hover {
+  color: #8c3b16;
+  text-decoration: underline;
+}
+
+#wrapper .game_cell_data .game_text {
+  margin: 0 0 7px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #4a3a26;
+}
+
+#wrapper .game_cell_data .game_platform {
+  margin-top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  color: #5a4630;
+}
+
+/* Flat die-cut emoji sticker: light inner stroke + white rim + rotated curl */
+#wrapper .game_cell .game_cell_data .game_genre {
+  --ox: calc(var(--tag-w) * 0.5 - var(--tag-ov) + var(--cart-w) * 0.205 + var(--gx) + var(--gs) * 0.5);
+  --oy: calc(var(--tag-top) - var(--gs-top) - var(--gy) + 12px - var(--gs) * 0.5);
+
+  position: absolute;
+  box-sizing: border-box;
+  top: calc(var(--gs-top) + var(--gy) - var(--tag-top));
+  left: auto;
+  right: calc(var(--tag-w) - var(--tag-ov) + var(--cart-w) * 0.205 + var(--gx));
+  width: var(--gs) !important;
+  height: var(--gs);
+  max-width: none;
+  z-index: 4;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  background:
+    radial-gradient(
+      circle closest-side,
+      transparent 0 74%,
+      rgba(255, 255, 255, 0.48) 75% 84%,
+      transparent 84% 100%
+    ),
+    radial-gradient(
+      circle closest-side,
+      var(--gc) 0 83%,
+      #fff 84% 100%
+    );
+  border: 0;
+  border-radius: 50%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 50%);
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.65));
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: calc(var(--gs) * 0.5 + var(--ox)) calc(var(--gs) * 0.5 + var(--oy));
+  transform: translate(calc(-1 * var(--ox)), calc(-1 * var(--oy))) rotate(var(--gr)) translate(var(--ox), var(--oy));
+  rotate: 0deg;
+  transition: rotate 0.34s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+/* Centered color emoji genre icon (counter-rotated to stay upright with --er tilt) */
+#wrapper .game_cell .game_cell_data .game_genre::before {
+  content: var(--gi, "\1F3AE");
+  position: relative;
+  z-index: 1;
+  font: calc(var(--gs) * 0.42)/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  color: var(--gt);
+  transform: rotate(calc(var(--er, 0deg) - var(--gr)));
+}
+
+/* Mirrored white vinyl corner curl peeling along the folded chord */
+#wrapper .game_cell .game_cell_data .game_genre::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(225deg, #d7dde6 14%, #ffffff 18.5%, #eef1f6 21.8%, #a6b0bf 25.2%);
+  box-shadow: 2px -2px 3px rgba(0, 0, 0, 0.38);
+}
+
+@media (max-width: 760px) {
+  #wrapper .game_cell .game_cell_data .game_genre {
+    --gs: 34px;
+  }
+}
+
+/* --- Flip Cols 3 & 4 to open LEFT so tags never clip the right wall --- */
+/* Current 12-node DOM: Row 1 Col 3=#3, Col 4=#5 | Row 2 Col 3=#8, Col 4=#11 */
+#wrapper .user_game_grid > .game_cell:is(:nth-child(3), :nth-child(5), :nth-child(8), :nth-child(11)) {
+  --tilt: 5.5deg;
+}
+
+#wrapper .user_game_grid > .game_cell:is(:nth-child(3), :nth-child(5), :nth-child(8), :nth-child(11))::after {
+  left: auto;
+  right: calc(100% - 4px);
+  background: radial-gradient(ellipse calc(var(--span) * 1.246) 62px at 4px -33px, var(--tw-b));
+}
+
+#wrapper .user_game_grid > .game_cell:is(:nth-child(3), :nth-child(5), :nth-child(8), :nth-child(11)) .game_cell_data {
+  left: auto;
+  right: calc(100% - var(--tag-ov));
+}
+
+#wrapper .user_game_grid > .game_cell:is(:nth-child(3), :nth-child(5), :nth-child(8), :nth-child(11)) .game_cell_data::before {
+  left: auto;
+  right: calc(var(--tag-ov) - 4px);
+  background: radial-gradient(ellipse calc(var(--span) * 1.246) 62px at calc(100% - 4px) 66px, var(--tw-f));
+  transform-origin: 4px calc(100% - 4px);
+}
+
+#wrapper .user_game_grid > .game_cell:is(:nth-child(3), :nth-child(5), :nth-child(8), :nth-child(11)) .game_genre {
+  --ox: calc(var(--tag-ov) - var(--cart-w) * 0.795 + var(--gx) + var(--gs) * 0.5 - var(--tag-w) * 0.5);
+  left: auto;
+  right: calc(var(--tag-ov) - var(--cart-w) * 0.795 + var(--gx));
+}
+
+/* ===================================================================
+   7. HOVER & FOCUS INTERACTION (CARTRIDGE LIFTS + TAG SWINGS OUT SIDE)
+   =================================================================== */
+#wrapper .user_game_grid > .game_cell::before {
+  content: "";
+  position: absolute;
+  inset: -2000px -100vw;
+  z-index: -2;
+  pointer-events: none;
+  background: rgba(8, 4, 2, 0.28); /* raise to 0.50–0.70 for a darker spotlight */
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#wrapper .user_game_grid > .game_cell:hover,
+#wrapper .user_game_grid > .game_cell:focus-within {
+  z-index: 30 !important;
+  pointer-events: auto;
+}
+
+#wrapper .user_game_grid > .game_cell:is(:hover, :focus-within)::before {
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+/* Back twine strand lifts in lockstep with the cartridge and tag */
+#wrapper .user_game_grid > .game_cell:is(:hover, :focus-within)::after {
+  opacity: 1;
+  translate: 0 var(--lift);
+  transition:
+    opacity 0.2s ease 0.04s,
+    translate 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+#wrapper .user_game_grid > .game_cell:is(:hover, :focus-within) .game_thumb {
+  translate: 0 var(--lift);
+  filter:
+    brightness(1.08)
+    drop-shadow(6px 14px 10px rgba(0, 0, 0, 0.75))
+    drop-shadow(0 0 12px rgba(0, 0, 0, 0.55));
+}
+
+/* Lift & swing the compact tag around the grommet hole */
+#wrapper .user_game_grid > .game_cell:is(:hover, :focus-within) .game_cell_data {
+  pointer-events: auto;
+  translate: 0 var(--lift);
+  rotate: var(--tilt);
+}
+
+/* Keep front twine & cover sticker locked rigidly to the cartridge */
+#wrapper .user_game_grid > .game_cell:is(:hover, :focus-within) .game_cell_data::before {
+  opacity: 1;
+  rotate: calc(var(--tilt) * -1);
+  transition:
+    opacity 0.2s ease 0.04s,
+    rotate 0.34s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+#wrapper .user_game_grid > .game_cell:is(:hover, :focus-within) .game_genre {
+  rotate: calc(var(--tilt) * -1);
+}
+
+#wrapper .user_game_grid > .game_cell:is(:hover, :focus-within) .game_cell_data::after,
+#wrapper .user_game_grid > .game_cell:is(:hover, :focus-within) .game_cell_data > :not(.game_genre) {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.2s ease 0.04s,
+    translate 0.28s cubic-bezier(0.2, 1.3, 0.4, 1) 0.04s;
+}
+
+/* ===================================================================
+   8. MOBILE FALLBACK (No hover on narrow screens — show grid + tags)
+   =================================================================== */
+@media (max-width: 680px) {
+  #wrapper .user_game_grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 48px 26px;
+    padding: 18px 0 32px;
+  }
+  #wrapper .user_game_grid::before,
+  #wrapper .user_game_grid > .game_cell::before {
+    display: none;
+  }
+  #wrapper .user_game_grid > .game_cell {
+    width: auto;
+    pointer-events: auto;
+  }
+  #wrapper .user_game_grid > .game_cell::after,
+  #wrapper .user_game_grid > .game_cell:is(:nth-child(3), :nth-child(5), :nth-child(8), :nth-child(11))::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0 -14px auto;
+    width: auto;
+    margin-top: calc(46.5% + 60px);
+    height: 62px;
+    z-index: -1;
+    clip-path: none;
+    opacity: 1;
+    translate: none !important;
+    transition: none;
+    background: linear-gradient(
+      #3f281a 0,
+      #532 5px 24px,
+      #643 24px 27px,
+      #321 27px 41px,
+      #000 41px 45px,
+      rgba(0, 0, 0, 0.6) 45px,
+      transparent 62px
+    );
+  }
+  #wrapper .game_cell_data,
+  #wrapper .user_game_grid > .game_cell:is(:nth-child(3), :nth-child(5), :nth-child(8), :nth-child(11)) .game_cell_data {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: auto;
+    min-height: 0;
+    margin: 6px 10px 0;
+    padding: 12px 12px 14px;
+    border: 0;
+    display: flex;
+    pointer-events: auto;
+    translate: none !important;
+    rotate: 0deg !important;
+  }
+  #wrapper .game_cell_data::before {
+    display: none;
+  }
+  #wrapper .game_cell_data::after,
+  #wrapper .user_game_grid > .game_cell:is(:nth-child(3), :nth-child(5), :nth-child(8), :nth-child(11)) .game_cell_data::after {
+    background:
+      repeating-linear-gradient(90deg, #bba47e 0 4px, transparent 4px 7px) 50% calc(100% - 7px) / 90% 1px no-repeat,
+      linear-gradient(180deg, #f3e8d0 0%, #e6d5b2 100%);
+    clip-path: none;
+    border: 1px solid #bba47e;
+    border-radius: 3px;
+    opacity: 1;
+    translate: 0 0;
+  }
+  #wrapper .game_cell_data > :not(.game_genre) {
+    opacity: 1;
+    translate: 0 0;
+  }
+  #wrapper .game_cell .game_cell_data .game_genre,
+  #wrapper .user_game_grid > .game_cell:is(:nth-child(3), :nth-child(5), :nth-child(8), :nth-child(11)) .game_genre {
+    position: static;
+    order: -1;
+    align-self: flex-start;
+    width: auto !important;
+    height: auto;
+    margin: 0 0 6px;
+    padding: 2px 8px;
+    font: 700 9.5px/1.25 "Courier New", ui-monospace, monospace;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gt);
+    background: var(--gc);
+    border: 1.5px solid rgba(255, 255, 255, 0.48);
+    border-radius: 999px;
+    clip-path: none;
+    filter: none;
+    box-shadow: 0 0 0 2px #fff, 0 2px 4px rgba(0, 0, 0, 0.45);
+    transform: none !important;
+    rotate: 0deg !important;
+  }
+  #wrapper .game_cell .game_cell_data .game_genre::before {
+    font-size: 9.5px;
+    margin-right: 4px;
+    transform: none;
+  }
+  #wrapper .game_cell .game_cell_data .game_genre::after {
+    content: none;
+  }
+}
+
+/* ===================================================================
+   9. FOOTER & REDUCED MOTION
+   =================================================================== */
+#wrapper .footer {
+  background: #343;
+  color: #eed;
+  border-top: 4px solid #532;
+  padding: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: 0s !important;
+  }
+}
