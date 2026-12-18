@@ -406,58 +406,46 @@ body #wrapper {
     85% 12px, 99% 12px, 100% 17px,
     100% 100%, 0 100%
   );
-  --d: 11px; /* 3D right side extrusion thickness */
-  --r: 4px;  /* subtle upward perspective rise on back edge */
+  --d: 13px; /* 3D right side extrusion thickness */
 
   z-index: 1;
   background: transparent !important;
   pointer-events: auto;
+  transform-origin: 75% 50%;
+  transform: perspective(1000px) rotateY(-12deg);
   filter:
     drop-shadow(3px 2px 2px rgba(0, 0, 0, 0.72))
     drop-shadow(9px 5px 7px rgba(0, 0, 0, 0.52));
   transition:
     translate 0.28s cubic-bezier(0.2, 1.4, 0.4, 1),
+    transform 0.28s cubic-bezier(0.2, 1.4, 0.4, 1),
     filter 0.25s ease;
 }
 
-/* Solid 3D extruded shell following the exact front contour (top bevel + stepped shoulder + right side) */
+/* Slanted 3D right side wall following the front chamfer, highlight & grip ridges */
 #wrapper .game_thumb::before {
   content: "";
   position: absolute;
-  top: calc(-1 * var(--r));
-  left: 0;
-  right: calc(-1 * var(--d));
+  top: 0;
   bottom: 0;
+  left: calc(100% - 3px);
+  width: calc(var(--d) + 3px);
   z-index: 0;
   pointer-events: none;
   background:
-    /* Main right vertical side wall + clamshell parting seam */
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.24) 100%)
-      var(--cart-w) 17px / var(--d) calc(100% - 17px) no-repeat,
-    linear-gradient(90deg, #516187 0 4px, #28324d 4px 5.2px, #8597c2 5.2px 6.2px, #445378 6.2px 9.5px, #2f3b59 100%)
-      var(--cart-w) 17px / var(--d) calc(100% - 17px) no-repeat,
-    /* Raised center crown right step-down wall */
-    linear-gradient(90deg, #516187 0 42%, #28324d 42% 52%, #8597c2 52% 62%, #445378 62% 88%, #2f3b59 100%)
-      calc(var(--cart-w) * 0.84) 4px / calc(var(--cart-w) * 0.01 + var(--d)) 13px no-repeat,
-    /* Overhead-lit top bevel surfaces + chamfer mid-tone */
-    linear-gradient(180deg, #c2d1ee 0 4px, #a0b2d9 4px 16px, #6c7ea6 16px 21px, #445378 100%);
-  clip-path: polygon(
-    0 calc(17px + var(--r)),
-    calc(var(--cart-w) * 0.01) calc(12px + var(--r)),
-    calc(var(--cart-w) * 0.01 + var(--d)) 12px,
-    calc(var(--cart-w) * 0.15) 12px,
-    calc(var(--cart-w) * 0.15) calc(5px + var(--r)),
-    calc(var(--cart-w) * 0.16) var(--r),
-    calc(var(--cart-w) * 0.16 + var(--d)) 0,
-    calc(var(--cart-w) * 0.84 + var(--d)) 0,
-    calc(var(--cart-w) * 0.85 + var(--d)) 5px,
-    calc(var(--cart-w) * 0.85 + var(--d)) 12px,
-    calc(var(--cart-w) * 0.99 + var(--d)) 12px,
-    calc(var(--cart-w) + var(--d)) 17px,
-    calc(var(--cart-w) + var(--d)) calc(100% - var(--r)),
-    var(--cart-w) 100%,
-    0 100%
-  );
+    /* 1. Slanted horizontal grip grooves matching the front wing */
+    repeating-linear-gradient(#26314d 0 2px, #a8bbe066 2px 3px, transparent 3px 24%) 0 65% / 100% 60% no-repeat,
+    /* 2. Top chamfer bevel + 1px highlight ridge continuing from y=12..18px */
+    linear-gradient(180deg, #9fb0d6 0 5px, #cddcff 5px 6px, transparent 6px) 0 12px / 100% 100% no-repeat,
+    /* 3. Shaded right side plastic + centered clamshell parting seam */
+    linear-gradient(90deg, #5c6d96 0 54%, #26314d 54% 62%, #92a5cf 62% 69%, #4a5a82 69% 88%, #313d5c 100%);
+  box-shadow: inset 0 -4px #2a3552;
+  clip-path: polygon(0 11.3px, 100% 11.3px, 100% 100%, 3px 100%, 2px 96%, 0 17px);
+  transform-origin: 3px 50%;
+  transform: skewY(-14deg) scaleX(1);
+  transition:
+    transform 0.28s cubic-bezier(0.2, 1.4, 0.4, 1),
+    opacity 0.2s ease;
 }
 
 /* Soft diagonal plastic sheen clipped strictly to the front cartridge silhouette */
@@ -904,10 +892,16 @@ body #wrapper {
 
 #wrapper .user_game_grid > .game_cell:is(:hover, :focus-within) .game_thumb {
   translate: 0 var(--lift);
+  transform: perspective(1000px) rotateY(0deg);
   filter:
     brightness(1.07)
     drop-shadow(6px 14px 10px rgba(0, 0, 0, 0.78))
     drop-shadow(0 0 12px rgba(0, 0, 0, 0.55));
+}
+
+#wrapper .user_game_grid > .game_cell:is(:hover, :focus-within) .game_thumb::before {
+  transform: skewY(0deg) scaleX(0);
+  opacity: 0;
 }
 
 /* Specular plastic sheen sweeps across hovered cartridge */
@@ -962,6 +956,9 @@ body #wrapper {
   #wrapper .user_game_grid > .game_cell {
     width: auto;
     pointer-events: auto;
+  }
+  #wrapper .game_thumb {
+    transform: none;
   }
   #wrapper .game_thumb::before,
   #wrapper .game_thumb::after {
