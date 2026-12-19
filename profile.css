@@ -17,20 +17,15 @@ html body {
       rgba(14, 21, 15, 0.44) 76%,
       rgba(6, 11, 7, 0.72) 100%
     ),
-    /* 4. Fine horizontal wallpaper weave + embossed stripe seams */
+    /* 4. Fine horizontal wallpaper weave (vertical 90deg seams removed) */
     repeating-linear-gradient(
       0deg,
       rgba(255, 255, 255, 0.025) 0 1px,
       transparent 1px 4px
     ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.11) 0 1px,
-      rgba(255, 255, 255, 0.05) 1px 2px,
-      transparent 2px 18px
-    ),
-    /* 5. Classic 36px vintage green stripes */
-    repeating-linear-gradient(90deg, #4a594a 0 18px, #586958 18px 36px) !important;
+   /* 5. Subtle hand-painted sage stripes (30% wobble) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='480' viewBox='0 0 240 480' preserveAspectRatio='none'%3E%3Cg fill='%234a594a'%3E%3Cpath d='M32 0C32.45 40 33.65 80 33.2 120C32.75 160 31.7 200 31.4 240C31.1 280 32.6 320 32.9 360C33.2 400 31.55 440 32 480L38 480C37.7 440 39.5 400 39.2 360C38.9 320 37.25 280 37.4 240C37.55 200 38.45 160 38.9 120C39.35 80 38.3 40 38 0Z'/%3E%3Cpath d='M48 0C48.15 40 48.75 80 48.3 120C47.85 160 46.8 200 46.8 240C46.8 280 48.15 320 48.6 360C49.05 400 47.85 440 48 480L71 480C70.55 440 72.95 400 72.5 360C72.05 320 69.8 280 70.1 240C70.4 200 72.5 160 72.8 120C73.1 80 71.45 40 71 0Z'/%3E%3Cpath d='M80 0C80.6 40 81.95 80 81.5 120C81.05 160 79.7 200 79.4 240C79.1 280 80.75 320 81.2 360C81.65 400 79.4 440 80 480L86 480C85.55 440 87.5 400 87.2 360C86.9 320 85.1 280 85.4 240C85.7 200 86.9 160 87.2 120C87.5 80 86.45 40 86 0Z'/%3E%3Cpath d='M154 0C153.55 40 152.2 80 152.5 120C152.8 160 154.3 200 154.6 240C154.9 280 153.4 320 153.1 360C152.8 400 154.45 440 154 480L159 480C159.3 440 157.8 400 158.1 360C158.4 320 160.05 280 159.9 240C159.75 200 158.25 160 157.8 120C157.35 80 158.7 40 159 0Z'/%3E%3Cpath d='M168 0C167.55 40 165.9 80 166.2 120C166.5 160 168.3 200 168.6 240C168.9 280 167.4 320 167.1 360C166.8 400 168.45 440 168 480L191 480C191.3 440 189.65 400 190.1 360C190.55 320 192.65 280 192.5 240C192.35 200 190.85 160 190.4 120C189.95 80 190.7 40 191 0Z'/%3E%3Cpath d='M199 0C198.7 40 197.95 80 198.4 120C198.85 160 200.5 200 200.8 240C201.1 280 199.15 320 198.7 360C198.25 400 199.3 440 199 480L205 480C205.15 440 204.4 400 204.7 360C205 320 206.65 280 206.5 240C206.35 200 204.7 160 204.4 120C204.1 80 204.85 40 205 0Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 480px repeat,
+    #586958 !important;
   color: #fed;
   overflow-x: clip;
   z-index: 0;
@@ -2335,17 +2330,16 @@ body #wrapper {
 /* ===================================================================
 10. UNIFORM 2-FONT SYSTEM, FLATTER PAPER/KRAFT & MATCHED BIO FRAME
    =================================================================== */
-#wrapper {
+:root {
   --font-main: Lato, "Trebuchet MS", "Segoe UI", sans-serif;
-  --font-mono: "Courier New", Courier, monospace;
+  --font-label: Lato, "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+#wrapper {
   --kraft-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28  0 0 0 0 0.17  0 0 0 0 0.07  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
 }
 
-/* --- 1. Strictly 2 fonts + flatter header & brass plaques --- */
-#profile_header {
-  background: #241710 !important;
-}
-
+/* Remove all Georgia / Courier New fallbacks */
 #profile_header h1 {
   font: 700 22px/1.1 var(--font-main);
   letter-spacing: 0.05em;
@@ -2356,12 +2350,36 @@ body #wrapper {
 .custom-a,
 #wrapper .user_links,
 #wrapper section.collections .collection_row .game_cell .game_author a {
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-label) !important;
+}
+
+.custom-i h3 {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.custom-r > div:first-child {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.custom-a {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+}
+
+#wrapper .user_links {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .custom-i p,
 .custom-r > div + div {
-  font-family: var(--font-main);
+  font-family: var(--font-main) !important;
 }
 
 /* Brushed brass plaques + staggered periodic glint sweep */
@@ -2669,4 +2687,52 @@ body #wrapper {
   #wrapper .user_links .icon {
     transition: none;
   }
+}
+
+.custom-a span {
+  position: relative;
+  z-index: 1;
+}
+
+.custom-a a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+}
+
+.custom-a a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.custom-a a:focus-visible {
+  outline: none;
+}
+
+.custom-a a:focus-visible::after {
+  outline: 2px solid #e2c374;
+  outline-offset: -3px;
+}
+
+/* Trigger lift + sheen on keyboard focus too */
+.custom-a:focus-within {
+  transform: translateY(-2px);
+  border-color: #3c2618;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 175, 0.26),
+    inset 0 0 0 1px rgba(255, 224, 175, 0.08),
+    0 5px 10px rgba(24, 14, 6, 0.34);
+}
+
+.custom-a:focus-within::before {
+  transform: translateX(115%);
+}
+
+.custom-a:focus-within img {
+  transform: scale(1.04);
 }
