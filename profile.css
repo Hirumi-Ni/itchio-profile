@@ -63,9 +63,8 @@ body #wrapper {
 .user_game_grid .game_cell_data {
   position: relative;
 }
-
 /* ===================================================================
-2. HEADER
+2. HEADER (Walnut crown molding + quiet serif title)
    =================================================================== */
 #profile_header,
 #wrapper .profile_column {
@@ -74,20 +73,21 @@ body #wrapper {
 }
 
 #profile_header {
-  background: linear-gradient(180deg, #2f2016 0%, #20150e 100%) !important;
-  border-bottom: 4px solid #c94;
+  background: linear-gradient(180deg, #2b1c12 0%, #1d120b 100%) !important;
+  border-bottom: 3px solid #140b06;
   box-shadow:
-    inset 0 -1px 0 rgba(255, 232, 180, 0.28),
-    0 5px 14px rgba(0, 0, 0, 0.5);
+    inset 0 -1px 0 rgba(168, 130, 82, 0.34),
+    0 5px 14px rgba(0, 0, 0, 0.48);
   text-align: center;
 }
 
 #profile_header h1 {
   margin: 0;
-  padding: 18px;
-  color: #fed !important;
-  letter-spacing: 0.02em;
-  text-shadow: 0 2px 0 #120b06;
+  padding: 16px 18px 15px;
+  font: 700 24px/1.1 Georgia, "Times New Roman", serif;
+  color: #efe4cd !important;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 0 #0f0804;
 }
 
 .game_thumb img {
@@ -96,48 +96,53 @@ body #wrapper {
 }
 
 /* ===================================================================
-3. BIO PLAQUE & FULL-WIDTH WOODEN RAIL
+3. BIO NOTICEBOARD, KRAFT LINK STRIP & ROUTED WALNUT DADO RAIL
    =================================================================== */
 #wrapper .profile_column {
+  --kraft-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28  0 0 0 0 0.17  0 0 0 0 0.07  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
+
   display: grid;
+  color: #24170c;
+  border: 10px solid;
+  border-color: #3d2618 #2a1a10 #21140c #332014;
+  border-radius: 2px;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.35), transparent 70%),
-    linear-gradient(180deg, #f7f1e0 0%, #efe6ce 100%) !important;
-  color: #321;
-  border: 5px solid;
-  border-color: #532 #421 #321;
-  border-radius: 5px;
+    var(--kraft-noise) 0 0 / 180px 180px repeat,
+    linear-gradient(180deg, #f6eedc 0%, #eadec5 100%) !important;
   box-shadow:
-    inset 0 4px 6px #2105,
-    inset 0 0 0 1px rgba(170, 120, 75, 0.28),
-    0 -2px #a75,
-    0 -6px #753,
-    0 3px #210,
-    0 10px 18px #000a;
+    inset 0 0 0 1px #160c06,
+    inset 0 3px 10px rgba(24, 14, 6, 0.28),
+    0 -1px 0 #5b3b24,
+    0 2px 0 #140b06,
+    0 12px 22px rgba(0, 0, 0, 0.52);
 }
 
+/* Full-width horizontal routed walnut dado rail matching shelf molding */
 .profile_column::before {
   content: "";
   position: absolute;
   pointer-events: none;
   inset: 0 -50vw;
   margin: auto;
-  height: 52px;
+  height: 44px;
   z-index: -1;
   background:
-    radial-gradient(circle 3.5px at 50% 26px, #e3c275 0 2px, #8e6323 2.5px 3.5px, transparent 4px) 0 0 / 180px 52px repeat-x,
-    repeating-linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.14) 0 2px,
-      transparent 2px 26px,
-      rgba(255, 220, 180, 0.04) 26px 28px,
-      transparent 28px 54px
-    ),
-    linear-gradient(180deg, #3c2618 0%, #2d1b10 100%);
-  box-shadow:
-    inset 0 3px #643,
-    inset 0 -3px #110,
-    0 8px 14px #0008;
+    linear-gradient(
+      180deg,
+      #1c1008 0 2px,
+      #3a2315 2px 5px,
+      #543420 5px 19px,
+      #623e27 19px 22px,
+      #8a5d3d 22px 24px,
+      #6e462b 24px 26px,
+      #472c1a 26px 32px,
+      #24140b 32px 33px,
+      #5d3b24 33px 34px,
+      #3a2214 34px 39px,
+      #1c0f08 39px 41px,
+      #080402 41px 44px
+    );
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.48);
 }
 
 #wrapper .user_profile {
@@ -148,88 +153,158 @@ body #wrapper {
 
 .custom-b {
   display: grid;
-  grid: auto / 1fr 1.5fr 180px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr) 244px;
+  align-items: stretch;
 }
 
-.custom-b > div {
-  display: grid;
-  align-content: center;
-  padding: 16px;
+.custom-i,
+.custom-s {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.custom-i {
+  padding: 18px 22px;
 }
 
 .custom-i h3 {
   margin: 0 0 6px;
-}
-.custom-i p {
-  margin: 0;
-}
-.custom-s {
-  border-left: 1px solid #cba;
-}
-.custom-a {
-  justify-items: center;
-  gap: 6px;
-  background: linear-gradient(180deg, #2b1d14 0%, #20150e 100%);
-  color: #cba;
-  border-left: 2px solid #c94;
-}
-.custom-a img {
-  width: 108px;
-}
-.custom-r {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 5px 0;
-  color: #754;
-}
-.custom-r + .custom-r {
-  border-top: 1px solid #dcb;
-}
-.custom-r > div + div {
-  color: #321;
-  text-align: right;
+  font: 700 10.5px/1 "Courier New", Courier, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #785d40;
 }
 
+.custom-i p {
+  margin: 0;
+  font: 14px/1.48 Georgia, "Times New Roman", serif;
+  color: #26180d;
+}
+
+/* Tight index-card key/value rows with vertical dashed rule */
+.custom-s {
+  margin: 14px 0;
+  padding: 4px 22px;
+  border-left: 1px dashed #bfa67e;
+}
+
+.custom-r {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: baseline;
+  padding: 5px 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.custom-r + .custom-r {
+  border-top: 1px dashed #d1bc99;
+}
+
+.custom-r > div:first-child {
+  font: 700 10px/1.3 "Courier New", Courier, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #785d40;
+}
+
+.custom-r > div + div {
+  color: #24170c;
+  text-align: left;
+}
+
+/* Inset dark espresso mount for the white Raion logo */
+.custom-a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 14px 14px 14px 0;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, #2d1e15 0%, #1f140d 100%);
+  color: #cbb99b;
+  font: 600 9.5px/1.2 "Courier New", Courier, monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border: 1px solid #140b06;
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 175, 0.14),
+    inset 0 0 0 1px rgba(255, 224, 175, 0.05),
+    0 2px 5px rgba(24, 14, 6, 0.25);
+}
+
+.custom-a img {
+  display: block;
+  width: 112px;
+  height: auto;
+}
+
+/* Two-tone kraft footer strip matching the collection card footers */
 #wrapper .user_links {
   display: flex;
-  margin: 0;
-  padding: 8px 16px;
-  background: #edc;
-  border-top: 2px solid #dca;
   flex-flow: wrap;
-  gap: 6px 18px;
+  align-items: center;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 9px 22px;
+  background:
+    var(--kraft-noise) 0 0 / 160px 160px repeat,
+    linear-gradient(180deg, #e2d1ae 0%, #d8c39a 100%);
+  border-top: 1px solid #b39a70;
+  font: 600 11.5px/1.3 "Courier New", Courier, monospace;
+  color: #4f3922;
 }
+
 .link_group {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
+
+#wrapper .user_links .icon {
+  color: #6e5234;
+}
+
 #wrapper .user_links a {
-  color: #321;
-  text-decoration: none;
-  border-bottom: 2px solid #c94;
-  transition: color 0.16s ease, border-color 0.16s ease, translate 0.16s ease;
+  color: #3a2614;
+  text-decoration: underline;
+  text-decoration-color: rgba(90, 62, 34, 0.45);
+  text-underline-offset: 3px;
+  border: 0;
+  transition: color 0.14s ease, text-decoration-color 0.14s ease;
 }
+
 #wrapper .user_links a:hover {
-  color: #a42;
-  border-color: #a42;
-  translate: 0 -1px;
+  color: #9e371a;
+  text-decoration-color: #9e371a;
 }
 
 @media (max-width: 680px) {
   .custom-b {
-    grid: auto / 1fr;
+    grid-template-columns: 1fr;
+  }
+  .custom-i {
+    padding: 18px 18px 12px;
   }
   .custom-s {
-    border: 0;
-    border-top: 1px solid #cba;
+    margin: 0 18px;
+    padding: 12px 0;
+    border-left: 0;
+    border-top: 1px dashed #bfa67e;
   }
   .custom-a {
-    border: 0;
-    border-top: 2px solid #c94;
+    margin: 12px 18px 16px;
+  }
+  #wrapper .user_links {
+    padding: 9px 18px;
+    gap: 6px 16px;
   }
 }
+
 /* ===================================================================
 4. ESPRESSO WOOD CABINET + MULTI-SHELF 3-PER-ROW STACKED RACK
    =================================================================== */
@@ -2177,5 +2252,421 @@ body #wrapper {
     opacity: 1 !important;
     pointer-events: auto !important;
     transition: none !important;
+  }
+}
+
+/* Drop the overhead spotlight cones and bright gold hairlines */
+#wrapper .game_column::after,
+#wrapper section.collections::after {
+  display: none;
+}
+
+/* Brushed brass plaques + staggered periodic glint sweep */
+#wrapper .game_column::before {
+  font: 700 13.5px/1 var(--font-main);
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  background:
+    var(--brass-screw-b) 11px 50% / 10px 10px no-repeat,
+    var(--brass-screw-a) calc(100% - 11px) 50% / 10px 10px no-repeat,
+    linear-gradient(
+      115deg,
+      transparent 0% 42%,
+      rgba(255, 248, 220, 0.34) 47%,
+      rgba(255, 252, 234, 0.56) 50%,
+      rgba(255, 248, 220, 0.34) 53%,
+      transparent 58% 100%
+    ) 100% 0 / 280% 100% no-repeat,
+    linear-gradient(
+      125deg,
+      rgba(255, 244, 208, 0.26) 0%,
+      transparent 38%,
+      rgba(255, 244, 208, 0.14) 54%,
+      rgba(64, 38, 8, 0.18) 100%
+    ) 0 0 / 100% 100% no-repeat,
+    linear-gradient(180deg, #e2c374 0%, #c49b46 48%, #977129 100%) 0 0 / 100% 100% no-repeat;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 214, 0.55),
+    inset 0 -1px 0 rgba(56, 33, 8, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.62);
+  animation: brassGlintLg 9s ease-in-out infinite;
+}
+
+#wrapper section.collections::before {
+  font: 700 11.5px/1 var(--font-main);
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  background:
+    var(--brass-screw-b) 7px 50% / 9px 9px no-repeat,
+    var(--brass-screw-a) calc(100% - 7px) 50% / 9px 9px no-repeat,
+    linear-gradient(
+      115deg,
+      transparent 0% 42%,
+      rgba(255, 248, 220, 0.34) 47%,
+      rgba(255, 252, 234, 0.56) 50%,
+      rgba(255, 248, 220, 0.34) 53%,
+      transparent 58% 100%
+    ) 100% 0 / 280% 100% no-repeat,
+    linear-gradient(
+      125deg,
+      rgba(255, 244, 208, 0.26) 0%,
+      transparent 38%,
+      rgba(255, 244, 208, 0.14) 54%,
+      rgba(64, 38, 8, 0.18) 100%
+    ) 0 0 / 100% 100% no-repeat,
+    linear-gradient(180deg, #e2c374 0%, #c49b46 48%, #977129 100%) 0 0 / 100% 100% no-repeat;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 214, 0.55),
+    inset 0 -1px 0 rgba(56, 33, 8, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.62);
+  animation: brassGlintSm 9s ease-in-out 1.4s infinite;
+}
+
+@keyframes brassGlintLg {
+  0%, 76% { background-position: 11px 50%, calc(100% - 11px) 50%, 100% 0, 0 0, 0 0; }
+  90%, 100% { background-position: 11px 50%, calc(100% - 11px) 50%, 0% 0, 0 0, 0 0; }
+}
+
+@keyframes brassGlintSm {
+  0%, 76% { background-position: 7px 50%, calc(100% - 7px) 50%, 100% 0, 0 0, 0 0; }
+  90%, 100% { background-position: 7px 50%, calc(100% - 7px) 50%, 0% 0, 0 0, 0 0; }
+}
+
+/* ===================================================================
+10. UNIFORM 2-FONT SYSTEM, FLATTER PAPER/KRAFT & MATCHED BIO FRAME
+   =================================================================== */
+#wrapper {
+  --font-main: Lato, "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --kraft-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28  0 0 0 0 0.17  0 0 0 0 0.07  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
+}
+
+/* --- 1. Strictly 2 fonts + flatter header & brass plaques --- */
+#profile_header {
+  background: #241710 !important;
+}
+
+#profile_header h1 {
+  font: 700 22px/1.1 var(--font-main);
+  letter-spacing: 0.05em;
+}
+
+.custom-i h3,
+.custom-r > div:first-child,
+.custom-a,
+#wrapper .user_links,
+#wrapper section.collections .collection_row .game_cell .game_author a {
+  font-family: var(--font-mono) !important;
+}
+
+.custom-i p,
+.custom-r > div + div {
+  font-family: var(--font-main);
+}
+
+/* Brushed brass plaques + staggered periodic glint sweep */
+#wrapper .game_column::before {
+  font: 700 13.5px/1 var(--font-main);
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  background:
+    var(--brass-screw-b) 11px 50% / 10px 10px no-repeat,
+    var(--brass-screw-a) calc(100% - 11px) 50% / 10px 10px no-repeat,
+    linear-gradient(
+      115deg,
+      transparent 0% 42%,
+      rgba(255, 248, 220, 0.34) 47%,
+      rgba(255, 252, 234, 0.56) 50%,
+      rgba(255, 248, 220, 0.34) 53%,
+      transparent 58% 100%
+    ) 100% 0 / 280% 100% no-repeat,
+    linear-gradient(
+      125deg,
+      rgba(255, 244, 208, 0.26) 0%,
+      transparent 38%,
+      rgba(255, 244, 208, 0.14) 54%,
+      rgba(64, 38, 8, 0.18) 100%
+    ) 0 0 / 100% 100% no-repeat,
+    linear-gradient(180deg, #e2c374 0%, #c49b46 48%, #977129 100%) 0 0 / 100% 100% no-repeat;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 214, 0.55),
+    inset 0 -1px 0 rgba(56, 33, 8, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.62);
+  animation: brassGlintLg 9s ease-in-out infinite;
+}
+
+#wrapper section.collections::before {
+  font: 700 11.5px/1 var(--font-main);
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  background:
+    var(--brass-screw-b) 7px 50% / 9px 9px no-repeat,
+    var(--brass-screw-a) calc(100% - 7px) 50% / 9px 9px no-repeat,
+    linear-gradient(
+      115deg,
+      transparent 0% 42%,
+      rgba(255, 248, 220, 0.34) 47%,
+      rgba(255, 252, 234, 0.56) 50%,
+      rgba(255, 248, 220, 0.34) 53%,
+      transparent 58% 100%
+    ) 100% 0 / 280% 100% no-repeat,
+    linear-gradient(
+      125deg,
+      rgba(255, 244, 208, 0.26) 0%,
+      transparent 38%,
+      rgba(255, 244, 208, 0.14) 54%,
+      rgba(64, 38, 8, 0.18) 100%
+    ) 0 0 / 100% 100% no-repeat,
+    linear-gradient(180deg, #e2c374 0%, #c49b46 48%, #977129 100%) 0 0 / 100% 100% no-repeat;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 214, 0.55),
+    inset 0 -1px 0 rgba(56, 33, 8, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.62);
+  animation: brassGlintSm 9s ease-in-out 1.4s infinite;
+}
+
+@keyframes brassGlintLg {
+  0%, 76% { background-position: 11px 50%, calc(100% - 11px) 50%, 100% 0, 0 0, 0 0; }
+  90%, 100% { background-position: 11px 50%, calc(100% - 11px) 50%, 0% 0, 0 0, 0 0; }
+}
+
+@keyframes brassGlintSm {
+  0%, 76% { background-position: 7px 50%, calc(100% - 7px) 50%, 100% 0, 0 0, 0 0; }
+  90%, 100% { background-position: 7px 50%, calc(100% - 7px) 50%, 0% 0, 0 0, 0 0; }
+}
+
+/* --- 2. Bio frame border & top crown matching Game Archive / Collections --- */
+#wrapper .profile_column {
+  position: relative;
+  margin: 12px 0 22px;
+  border: 12px solid;
+  border-color: #3d2618 #2a1a10 #21140c #332014;
+  border-radius: 3px;
+  background:
+    var(--kraft-noise) 0 0 / 180px 180px repeat,
+    #f2e8d4 !important;
+  box-shadow:
+    0 -2px #9e7342,
+    0 -10px #634027,
+    0 -12px #7c5436,
+    0 16px 28px rgba(0, 0, 0, 0.65);
+}
+
+/* Paint inner 2px seam + edge vignette over child rows like .user_links */
+#wrapper .profile_column::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 2px #1a0f09,
+    inset 14px 0 18px -12px rgba(0, 0, 0, 0.28),
+    inset -14px 0 18px -12px rgba(0, 0, 0, 0.28),
+    inset 0 4px 10px -4px rgba(0, 0, 0, 0.24);
+}
+
+.custom-a {
+  background: #241710;
+}
+
+#wrapper .user_links {
+  background:
+    var(--kraft-noise) 0 0 / 160px 160px repeat,
+    #decba4;
+}
+
+/* --- 3. Flat matte kraft folders, index slips & archival cards --- */
+#wrapper section.collections .collection_row > .inner_column::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 2.5 L1.2 0.5 L35 0.5 L41 12.5 L98.8 12.5 L100 14.5' fill='none' stroke='%23f2dfb6' stroke-opacity='0.38' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
+    var(--kraft-noise) 0 0 / 180px 180px repeat,
+    linear-gradient(180deg, transparent 55%, rgba(24, 14, 4, 0.16) 100%),
+    #ad8a58;
+}
+
+#wrapper section.collections .collection_row > .inner_column::after {
+  border-top: 2px solid #e7d1a8;
+  background:
+    var(--string-tie) calc(100% - 8px) 58% / 34px 34px no-repeat,
+    repeating-linear-gradient(90deg, rgba(102, 68, 30, 0.48) 0 4px, transparent 4px 7px)
+      50% calc(100% - 6px) / calc(100% - 16px) 1px no-repeat,
+    repeating-linear-gradient(180deg, rgba(102, 68, 30, 0.36) 0 4px, transparent 4px 7px)
+      7px 14px / 1px calc(100% - 22px) no-repeat,
+    repeating-linear-gradient(180deg, rgba(102, 68, 30, 0.36) 0 4px, transparent 4px 7px)
+      calc(100% - 7px) 14px / 1px calc(100% - 22px) no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 13px, rgba(96, 62, 24, 0.14) 13px 14px)
+      12px 16px / calc(100% - 58px) calc(100% - 26px) no-repeat,
+    var(--kraft-noise) 0 0 / 180px 180px repeat,
+    linear-gradient(90deg, rgba(64, 39, 14, 0.1) 0 3px, transparent 3px calc(100% - 3px), rgba(64, 39, 14, 0.1) calc(100% - 3px)),
+    #d6b885;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 228, 0.35),
+    inset 0 -4px 8px rgba(64, 38, 12, 0.14),
+    0 -4px 9px rgba(0, 0, 0, 0.38),
+    0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+#wrapper section.collections .collection_row:hover > .inner_column::after,
+#wrapper section.collections .collection_row:focus-within > .inner_column::after {
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 228, 0.45),
+    inset 0 -5px 9px rgba(56, 32, 10, 0.18),
+    0 -10px 16px rgba(0, 0, 0, 0.3),
+    0 12px 18px rgba(0, 0, 0, 0.68);
+}
+
+#wrapper section.collections .collection_row h2 a {
+  background:
+    repeating-linear-gradient(90deg, rgba(156, 126, 82, 0.5) 0 3px, transparent 3px 6px)
+      50% calc(100% - 3px) / calc(100% - 10px) 1px no-repeat,
+    var(--kraft-noise) 0 0 / 160px 160px repeat,
+    #f5ecda;
+  box-shadow: 0 2px 4px rgba(34, 19, 5, 0.34);
+}
+
+#wrapper section.collections .collection_row .game_cell {
+  background:
+    var(--kraft-noise) 0 0 / 160px 160px repeat,
+    #f5ecda !important;
+}
+
+#wrapper section.collections .collection_row .game_cell .game_author {
+  background:
+    var(--kraft-noise) 0 0 / 160px 160px repeat,
+    #decba4 !important;
+}
+
+#wrapper section.collections .collection_row:has(.game_cell:nth-child(6)) .game_list::before {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 11px, rgba(154, 120, 74, 0.14) 11px 12px)
+      50% 10px / calc(100% - 14px) calc(100% - 18px) no-repeat,
+    var(--kraft-noise) 0 0 / 160px 160px repeat,
+    #d6c8a8;
+}
+
+/* --- 4. Flat desktop hang tags & genre strips (mobile icon rules stay intact) --- */
+@media (min-width: 681px) {
+  #wrapper .user_game_grid .game_cell_data::after {
+    background:
+      radial-gradient(circle 3.5px at 50% 12px, #261a12 0 3.5px, #9e732b 3.5px 5.5px, #d4b46c 5.5px 7px, transparent 7.5px),
+      radial-gradient(circle 10px at 50% 12px, #d9bc8c 0 9.5px, rgba(160, 120, 70, 0.45) 10px, transparent 10.6px),
+      repeating-linear-gradient(90deg, #bba47e 0 4px, transparent 4px 7px) 50% calc(100% - 7px) / 80% 1px no-repeat,
+      repeating-linear-gradient(180deg, transparent 0 15px, rgba(160, 128, 86, 0.14) 15px 16px) 50% 42px / 84% calc(100% - 56px) no-repeat,
+      var(--kraft-noise) 0 0 / 160px 160px repeat,
+      #efe3c8;
+  }
+
+  #wrapper .user_game_grid .game_cell .game_cell_data .game_genre::before {
+    background:
+      linear-gradient(90deg, transparent 5px, var(--gc) 5px) 0 calc(100% - 2px) / 100% 2.5px no-repeat,
+      #f7f7f5;
+  }
+}
+
+@media (max-width: 680px) {
+  #wrapper .user_game_grid .game_cell_data::after,
+  #wrapper .user_game_grid > .game_cell:nth-child(3n of .game_cell:not(.hidden):not(.is_hidden):not(.hidden_game):not(.hidden_cell):not([hidden]):not([style*="display: none"]):not([style*="display:none"])) .game_cell_data::after {
+    background:
+      repeating-linear-gradient(90deg, #bba47e 0 4px, transparent 4px 7px) 50% calc(100% - 7px) / 90% 1px no-repeat,
+      repeating-linear-gradient(180deg, transparent 0 15px, rgba(160, 128, 86, 0.14) 15px 16px) 50% 24px / 92% calc(100% - 36px) no-repeat,
+      var(--kraft-noise) 0 0 / 160px 160px repeat,
+      #efe3c8;
+  }
+}
+
+/* --- Bio interactions --- */
+
+/* Quiet accent shift on the ABOUT label when hovering the left blurb */
+.custom-i h3 {
+  transition: color 0.16s ease;
+}
+.custom-i:hover h3 {
+  color: #9e371a;
+}
+
+/* Index-card row highlight without shifting text */
+.custom-r {
+  margin: 0 -8px;
+  padding: 5px 8px;
+  border-radius: 2px;
+  transition: background-color 0.16s ease;
+}
+.custom-r > div:first-child {
+  transition: color 0.16s ease;
+}
+.custom-r:hover {
+  background-color: rgba(214, 184, 133, 0.28);
+}
+.custom-r:hover > div:first-child {
+  color: #9e371a;
+}
+
+/* Raion inset badge: lift + subtle diagonal light sweep on hover */
+.custom-a {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.custom-a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 232, 184, 0.14) 47%,
+    rgba(255, 242, 204, 0.24) 50%,
+    rgba(255, 232, 184, 0.14) 53%,
+    transparent 66%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.custom-a:hover {
+  transform: translateY(-2px);
+  border-color: #3c2618;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 175, 0.26),
+    inset 0 0 0 1px rgba(255, 224, 175, 0.08),
+    0 5px 10px rgba(24, 14, 6, 0.34);
+}
+.custom-a:hover::before {
+  transform: translateX(115%);
+}
+.custom-a img {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.custom-a:hover img {
+  transform: scale(1.04);
+}
+
+/* Tactile icon tilt on bottom kraft links */
+#wrapper .user_links .icon {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease;
+}
+#wrapper .user_links .link_group:hover .icon {
+  color: #9e371a;
+  transform: translateY(-1px) rotate(-6deg);
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  #wrapper .game_column::before,
+  #wrapper section.collections::before {
+    animation: none;
+  }
+  .custom-a,
+  .custom-a::before,
+  .custom-a img,
+  #wrapper .user_links .icon {
+    transition: none;
   }
 }
