@@ -2736,3 +2736,55 @@ body #wrapper {
 .custom-a:focus-within img {
   transform: scale(1.04);
 }
+
+/* Replace yellow banner border with an overhanging walnut bar + wall depth */
+#profile_header {
+  position: relative;
+  z-index: 2;
+  background: #241710 !important;
+  border-bottom: 0 !important;
+  padding-bottom: 24px;
+  overflow: visible;
+  box-shadow: none;
+}
+
+#profile_header img {
+  display: block;
+}
+
+/* Stepped walnut overhang lip + recessed under-apron + cast wall shadow */
+#profile_header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  pointer-events: none;
+  background:
+    /* Subtle matte horizontal wood grain */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='24'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014 0.38' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08  0 0 0 0 0.04  0 0 0 0 0.02  0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E") 0 0 / 320px 24px repeat-x,
+    /* Top edge chamfer -> walnut slab fascia -> dark overhang crease -> recessed under-bar */
+    linear-gradient(
+      180deg,
+      #6e4b30 0px,
+      #563822 2px,
+      #442c1a 3px,
+      #362214 13px,
+      #29190e 15px,
+      #120a05 16px,
+      #26170d 18px,
+      #1d1109 22px,
+      #120a05 24px
+    ) 0 0 / 100% 100% no-repeat,
+    #362214;
+  box-shadow:
+    /* Subtle front catch-light & bottom edge darkening */
+    inset 0 1px 0 rgba(235, 194, 146, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.58),
+    /* Tight contact shadow right under the bar */
+    0 2px 3px rgba(0, 0, 0, 0.8),
+    /* Deep overhang shadow cast down onto the sage wallpaper */
+    0 10px 18px -2px rgba(0, 0, 0, 0.6),
+    0 26px 40px -6px rgba(0, 0, 0, 0.48);
+}
