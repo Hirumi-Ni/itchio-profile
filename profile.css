@@ -1,6 +1,11 @@
 /* ===================================================================
 1. TEXTURED STRIPED WALLPAPER, DEPTH, NOISE & OVERFLOW GUARD
    =================================================================== */
+:root {
+  --font-main: Lato, "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-label: Lato, "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
 html body {
   min-height: 100vh;
   background:
@@ -17,13 +22,13 @@ html body {
       rgba(14, 21, 15, 0.44) 76%,
       rgba(6, 11, 7, 0.72) 100%
     ),
-    /* 4. Fine horizontal wallpaper weave (vertical 90deg seams removed) */
+    /* 4. Fine horizontal wallpaper weave */
     repeating-linear-gradient(
       0deg,
       rgba(255, 255, 255, 0.025) 0 1px,
       transparent 1px 4px
     ),
-   /* 5. Subtle hand-painted sage stripes (30% wobble) */
+    /* 5. Subtle hand-painted sage stripes (30% wobble) */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='480' viewBox='0 0 240 480' preserveAspectRatio='none'%3E%3Cg fill='%234a594a'%3E%3Cpath d='M32 0C32.45 40 33.65 80 33.2 120C32.75 160 31.7 200 31.4 240C31.1 280 32.6 320 32.9 360C33.2 400 31.55 440 32 480L38 480C37.7 440 39.5 400 39.2 360C38.9 320 37.25 280 37.4 240C37.55 200 38.45 160 38.9 120C39.35 80 38.3 40 38 0Z'/%3E%3Cpath d='M48 0C48.15 40 48.75 80 48.3 120C47.85 160 46.8 200 46.8 240C46.8 280 48.15 320 48.6 360C49.05 400 47.85 440 48 480L71 480C70.55 440 72.95 400 72.5 360C72.05 320 69.8 280 70.1 240C70.4 200 72.5 160 72.8 120C73.1 80 71.45 40 71 0Z'/%3E%3Cpath d='M80 0C80.6 40 81.95 80 81.5 120C81.05 160 79.7 200 79.4 240C79.1 280 80.75 320 81.2 360C81.65 400 79.4 440 80 480L86 480C85.55 440 87.5 400 87.2 360C86.9 320 85.1 280 85.4 240C85.7 200 86.9 160 87.2 120C87.5 80 86.45 40 86 0Z'/%3E%3Cpath d='M154 0C153.55 40 152.2 80 152.5 120C152.8 160 154.3 200 154.6 240C154.9 280 153.4 320 153.1 360C152.8 400 154.45 440 154 480L159 480C159.3 440 157.8 400 158.1 360C158.4 320 160.05 280 159.9 240C159.75 200 158.25 160 157.8 120C157.35 80 158.7 40 159 0Z'/%3E%3Cpath d='M168 0C167.55 40 165.9 80 166.2 120C166.5 160 168.3 200 168.6 240C168.9 280 167.4 320 167.1 360C166.8 400 168.45 440 168 480L191 480C191.3 440 189.65 400 190.1 360C190.55 320 192.65 280 192.5 240C192.35 200 190.85 160 190.4 120C189.95 80 190.7 40 191 0Z'/%3E%3Cpath d='M199 0C198.7 40 197.95 80 198.4 120C198.85 160 200.5 200 200.8 240C201.1 280 199.15 320 198.7 360C198.25 400 199.3 440 199 480L205 480C205.15 440 204.4 400 204.7 360C205 320 206.65 280 206.5 240C206.35 200 204.7 160 204.4 120C204.1 80 204.85 40 205 0Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 480px repeat,
     #586958 !important;
   color: #fed;
@@ -32,6 +37,7 @@ html body {
 }
 
 body #wrapper {
+  --kraft-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28  0 0 0 0 0.17  0 0 0 0 0.07  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
   background: transparent !important;
   color: #fed;
   overflow-x: clip;
@@ -58,35 +64,67 @@ body #wrapper {
 .user_game_grid .game_cell_data {
   position: relative;
 }
+
 /* ===================================================================
-2. HEADER (Walnut crown molding + quiet serif title)
+2. HEADER (Clean borderless top bar + overhanging walnut banner lip)
    =================================================================== */
-#profile_header,
-#wrapper .profile_column {
+#profile_header {
+  position: relative;
+  z-index: 2;
   margin: 0 0 22px;
-  padding: 0 !important;
+  padding: 0 0 24px !important;
+  background: #241710 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  overflow: visible;
+  box-shadow: none;
+  text-align: center;
 }
 
-#profile_header {
-  background: linear-gradient(180deg, #2b1c12 0%, #1d120b 100%) !important;
-  border-bottom: 3px solid #140b06;
+/* Stepped walnut overhang lip + recessed under-apron + bottom-only cast shadow */
+#profile_header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='24'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014 0.38' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08  0 0 0 0 0.04  0 0 0 0 0.02  0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E") 0 0 / 320px 24px repeat-x,
+    linear-gradient(
+      180deg,
+      #362214 0px,
+      #362214 13px,
+      #29190e 15px,
+      #120a05 16px,
+      #26170d 18px,
+      #1d1109 22px,
+      #120a05 24px
+    ) 0 0 / 100% 100% no-repeat,
+    #362214;
   box-shadow:
-    inset 0 -1px 0 rgba(168, 130, 82, 0.34),
-    0 5px 14px rgba(0, 0, 0, 0.48);
-  text-align: center;
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    0 2px 3px rgba(0, 0, 0, 0.85),
+    0 12px 18px -4px rgba(0, 0, 0, 0.55),
+    0 26px 38px -10px rgba(0, 0, 0, 0.42);
 }
 
 #profile_header h1 {
   margin: 0;
   padding: 16px 18px 15px;
-  font: 700 24px/1.1 Georgia, "Times New Roman", serif;
+  font: 700 22px/1.1 var(--font-main);
   color: #efe4cd !important;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-shadow: 0 2px 0 #0f0804;
 }
 
+#profile_header img,
 .game_thumb img {
   display: block;
+}
+
+.game_thumb img {
   width: 100%;
 }
 
@@ -94,22 +132,22 @@ body #wrapper {
 3. BIO NOTICEBOARD, KRAFT LINK STRIP & ROUTED WALNUT DADO RAIL
    =================================================================== */
 #wrapper .profile_column {
-  --kraft-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28  0 0 0 0 0.17  0 0 0 0 0.07  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
-
+  position: relative;
   display: grid;
+  margin: 12px 0 22px;
+  padding: 0 !important;
   color: #24170c;
-  border: 10px solid;
+  border: 12px solid;
   border-color: #3d2618 #2a1a10 #21140c #332014;
-  border-radius: 2px;
+  border-radius: 3px;
   background:
     var(--kraft-noise) 0 0 / 180px 180px repeat,
-    linear-gradient(180deg, #f6eedc 0%, #eadec5 100%) !important;
+    #f2e8d4 !important;
   box-shadow:
-    inset 0 0 0 1px #160c06,
-    inset 0 3px 10px rgba(24, 14, 6, 0.28),
-    0 -1px 0 #5b3b24,
-    0 2px 0 #140b06,
-    0 12px 22px rgba(0, 0, 0, 0.52);
+    0 -2px #9e7342,
+    0 -10px #634027,
+    0 -12px #7c5436,
+    0 16px 28px rgba(0, 0, 0, 0.65);
 }
 
 /* Full-width horizontal routed walnut dado rail matching shelf molding */
@@ -140,6 +178,20 @@ body #wrapper {
   box-shadow: 0 8px 14px rgba(0, 0, 0, 0.48);
 }
 
+/* Inner 2px seam + edge vignette painted over child rows */
+#wrapper .profile_column::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 2px #1a0f09,
+    inset 14px 0 18px -12px rgba(0, 0, 0, 0.28),
+    inset -14px 0 18px -12px rgba(0, 0, 0, 0.28),
+    inset 0 4px 10px -4px rgba(0, 0, 0, 0.24);
+}
+
 #wrapper .user_profile {
   order: -1;
   margin: 0;
@@ -165,15 +217,20 @@ body #wrapper {
 
 .custom-i h3 {
   margin: 0 0 6px;
-  font: 700 10.5px/1 "Courier New", Courier, monospace;
-  letter-spacing: 0.1em;
+  font: 900 11px/1 var(--font-label) !important;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #785d40;
+  transition: color 0.16s ease;
+}
+
+.custom-i:hover h3 {
+  color: #9e371a;
 }
 
 .custom-i p {
   margin: 0;
-  font: 14px/1.48 Georgia, "Times New Roman", serif;
+  font: 14px/1.48 var(--font-main) !important;
   color: #26180d;
 }
 
@@ -189,29 +246,44 @@ body #wrapper {
   grid-template-columns: 58px minmax(0, 1fr);
   column-gap: 12px;
   align-items: baseline;
-  padding: 5px 0;
+  margin: 0 -8px;
+  padding: 5px 8px;
+  border-radius: 2px;
   font-size: 13px;
   line-height: 1.35;
+  transition: background-color 0.16s ease;
 }
 
 .custom-r + .custom-r {
   border-top: 1px dashed #d1bc99;
 }
 
+.custom-r:hover {
+  background-color: rgba(214, 184, 133, 0.28);
+}
+
 .custom-r > div:first-child {
-  font: 700 10px/1.3 "Courier New", Courier, monospace;
-  letter-spacing: 0.08em;
+  font: 800 10.5px/1.3 var(--font-label) !important;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #785d40;
+  transition: color 0.16s ease;
+}
+
+.custom-r:hover > div:first-child {
+  color: #9e371a;
 }
 
 .custom-r > div + div {
+  font-family: var(--font-main) !important;
   color: #24170c;
   text-align: left;
 }
 
 /* Inset dark espresso mount for the white Raion logo */
 .custom-a {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -219,10 +291,10 @@ body #wrapper {
   gap: 7px;
   margin: 14px 14px 14px 0;
   padding: 14px 16px;
-  background: linear-gradient(180deg, #2d1e15 0%, #1f140d 100%);
+  background: #241710;
   color: #cbb99b;
-  font: 600 9.5px/1.2 "Courier New", Courier, monospace;
-  letter-spacing: 0.09em;
+  font: 700 10px/1.2 var(--font-label) !important;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   border: 1px solid #140b06;
   border-radius: 2px;
@@ -230,12 +302,83 @@ body #wrapper {
     inset 0 1px 0 rgba(255, 224, 175, 0.14),
     inset 0 0 0 1px rgba(255, 224, 175, 0.05),
     0 2px 5px rgba(24, 14, 6, 0.25);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.custom-a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 232, 184, 0.14) 47%,
+    rgba(255, 242, 204, 0.24) 50%,
+    rgba(255, 232, 184, 0.14) 53%,
+    transparent 66%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.custom-a:is(:hover, :focus-within) {
+  transform: translateY(-2px);
+  border-color: #3c2618;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 175, 0.26),
+    inset 0 0 0 1px rgba(255, 224, 175, 0.08),
+    0 5px 10px rgba(24, 14, 6, 0.34);
+}
+
+.custom-a:is(:hover, :focus-within)::before {
+  transform: translateX(115%);
 }
 
 .custom-a img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 112px;
   height: auto;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.custom-a:is(:hover, :focus-within) img {
+  transform: scale(1.04);
+}
+
+.custom-a span {
+  position: relative;
+  z-index: 1;
+}
+
+.custom-a a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+}
+
+.custom-a a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.custom-a a:focus-visible {
+  outline: none;
+}
+
+.custom-a a:focus-visible::after {
+  outline: 2px solid #e2c374;
+  outline-offset: -3px;
 }
 
 /* Two-tone kraft footer strip matching the collection card footers */
@@ -248,9 +391,10 @@ body #wrapper {
   padding: 9px 22px;
   background:
     var(--kraft-noise) 0 0 / 160px 160px repeat,
-    linear-gradient(180deg, #e2d1ae 0%, #d8c39a 100%);
+    #decba4;
   border-top: 1px solid #b39a70;
-  font: 600 11.5px/1.3 "Courier New", Courier, monospace;
+  font: 700 12px/1.3 var(--font-label) !important;
+  letter-spacing: 0.02em;
   color: #4f3922;
 }
 
@@ -262,6 +406,12 @@ body #wrapper {
 
 #wrapper .user_links .icon {
   color: #6e5234;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease;
+}
+
+#wrapper .user_links .link_group:hover .icon {
+  color: #9e371a;
+  transform: translateY(-1px) rotate(-6deg);
 }
 
 #wrapper .user_links a {
@@ -340,6 +490,7 @@ body #wrapper {
   transition: filter 0.24s ease;
 }
 
+/* Brushed brass plaque + periodic glint sweep (faster 3.8s cycle) */
 #wrapper .game_column::before {
   content: "GAME ARCHIVE";
   position: absolute;
@@ -350,9 +501,9 @@ body #wrapper {
   pointer-events: none;
   white-space: nowrap;
   padding: 10px 44px 9px;
-  font: 700 14px/1 Lato, "Trebuchet MS", "Segoe UI", sans-serif;
-  letter-spacing: 0.28em;
-  text-indent: 0.28em;
+  font: 700 13.5px/1 var(--font-main);
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
   color: #291a0a;
   text-shadow: 0 1px 0 rgba(255, 240, 198, 0.42);
   border: 1px solid #4d3412;
@@ -360,33 +511,32 @@ body #wrapper {
   background:
     var(--brass-screw-b) 11px 50% / 10px 10px no-repeat,
     var(--brass-screw-a) calc(100% - 11px) 50% / 10px 10px no-repeat,
-    linear-gradient(125deg, rgba(255, 244, 210, 0.14) 0%, transparent 45%, rgba(35, 20, 4, 0.16) 100%),
-    linear-gradient(180deg, #cfb372 0%, #ba9850 38%, #a37f38 76%, #8c6a2a 100%);
+    linear-gradient(
+      115deg,
+      transparent 0% 42%,
+      rgba(255, 248, 220, 0.34) 47%,
+      rgba(255, 252, 234, 0.56) 50%,
+      rgba(255, 248, 220, 0.34) 53%,
+      transparent 58% 100%
+    ) 100% 0 / 280% 100% no-repeat,
+    linear-gradient(
+      125deg,
+      rgba(255, 244, 208, 0.26) 0%,
+      transparent 38%,
+      rgba(255, 244, 208, 0.14) 54%,
+      rgba(64, 38, 8, 0.18) 100%
+    ) 0 0 / 100% 100% no-repeat,
+    linear-gradient(180deg, #e2c374 0%, #c49b46 48%, #977129 100%) 0 0 / 100% 100% no-repeat;
   box-shadow:
-    inset 0 1px 0 rgba(255, 244, 212, 0.48),
-    inset 0 -1px 1px rgba(56, 33, 8, 0.65),
-    0 2px 6px rgba(0, 0, 0, 0.68);
+    inset 0 1px 0 rgba(255, 246, 214, 0.55),
+    inset 0 -1px 0 rgba(56, 33, 8, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.62);
+  animation: brassGlintLg 3.8s ease-in-out infinite;
 }
 
-#wrapper .game_column::after {
-  content: "";
-  position: absolute;
-  top: 55px;
-  left: 0;
-  right: 0;
-  height: 22px;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(79, 53, 18, 0.45) 0%,
-      rgba(186, 149, 76, 0.5) 22%,
-      rgba(214, 182, 112, 0.68) 50%,
-      rgba(186, 149, 76, 0.5) 78%,
-      rgba(79, 53, 18, 0.45) 100%
-    ) 0 0 / 100% 1px no-repeat,
-    radial-gradient(ellipse 52% 100% at 50% 0%, rgba(255, 222, 165, 0.12) 0%, rgba(255, 198, 120, 0.03) 55%, transparent 100%);
+@keyframes brassGlintLg {
+  0%, 48% { background-position: 11px 50%, calc(100% - 11px) 50%, 100% 0, 0 0, 0 0; }
+  82%, 100% { background-position: 11px 50%, calc(100% - 11px) 50%, 0% 0, 0 0, 0 0; }
 }
 
 #wrapper .user_game_grid {
@@ -415,7 +565,7 @@ body #wrapper {
   --gi-simulation: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cdefs%3E%3Cg id='s'%3E%3Crect x='12' y='48' width='22' height='6' rx='2'/%3E%3Crect x='19' y='13' width='8' height='36' rx='1.5'/%3E%3Cpath d='M19 15 L23 8 L27 15 Z'/%3E%3Crect x='9' y='15' width='45' height='7' rx='2'/%3E%3Crect x='9' y='18' width='9' height='8' rx='1.5'/%3E%3Crect x='43.5' y='21' width='3' height='15'/%3E%3Crect x='36' y='35' width='18' height='12' rx='2'/%3E%3C/g%3E%3CclipPath id='c'%3E%3Cpolygon points='-4,-4 68,-4 68,21 21,68 -4,68'/%3E%3C/clipPath%3E%3CclipPath id='p'%3E%3Cpolygon points='68,21 68,68 21,68'/%3E%3C/clipPath%3E%3ClinearGradient id='w' gradientUnits='userSpaceOnUse' x1='44' y1='45' x2='56' y2='57'%3E%3Cstop offset='0' stop-color='%23c4cdd9'/%3E%3Cstop offset='.32' stop-color='%23fff'/%3E%3Cstop offset='.78' stop-color='%23f5f7fa'/%3E%3Cstop offset='1' stop-color='%23e1e6ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Cuse href='%23s' fill='%23fff' stroke='%23fff' stroke-width='9.5' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%2316141a' stroke='%2316141a' stroke-width='3.6' stroke-linejoin='round'/%3E%3Crect x='44' y='21' width='2' height='14.5' fill='%232e3c48'/%3E%3Crect x='36' y='35' width='18' height='12' rx='2' fill='%23c9884f'/%3E%3Crect x='42.5' y='35' width='4' height='12' fill='%23f5dfba'/%3E%3Crect x='12' y='48' width='22' height='6' rx='2' fill='%234c6275'/%3E%3Crect x='19' y='13' width='8' height='36' rx='1.5' fill='%23f2b938'/%3E%3Cpath d='M19 25 L27 31 M19 37 L27 43' stroke='%23a67311' stroke-width='1.8'/%3E%3Cpath d='M19 15 L23 8 L27 15 Z' fill='%23f2b938'/%3E%3Crect x='9' y='15' width='45' height='7' rx='2' fill='%23f2b938'/%3E%3Cpath d='M28 15 L34 22 M39 15 L45 22' stroke='%23a67311' stroke-width='1.8'/%3E%3Crect x='9' y='18' width='9' height='8' rx='1.5' fill='%234c6275'/%3E%3Cg transform='translate(-2 -2) matrix(0 -1 -1 0 89 89)'%3E%3Cg clip-path='url(%23p)'%3E%3Cuse href='%23s' fill='%23000' stroke='%23000' stroke-width='9.5' stroke-linejoin='round' opacity='.24'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg transform='matrix(0 -1 -1 0 89 89)'%3E%3Cg clip-path='url(%23p)'%3E%3Cuse href='%23s' fill='url(%23w)' stroke='url(%23w)' stroke-width='9.5' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   --gi-adventure: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cdefs%3E%3Cg id='s'%3E%3Ccircle cx='32' cy='34' r='20'/%3E%3Crect x='28' y='8' width='8' height='7' rx='3'/%3E%3C/g%3E%3CclipPath id='c'%3E%3Cpolygon points='-4,-4 68,-4 68,20 20,68 -4,68'/%3E%3C/clipPath%3E%3CclipPath id='p'%3E%3Cpolygon points='68,20 68,68 20,68'/%3E%3C/clipPath%3E%3ClinearGradient id='w' gradientUnits='userSpaceOnUse' x1='44' y1='44' x2='55' y2='55'%3E%3Cstop offset='0' stop-color='%23c4cdd9'/%3E%3Cstop offset='.32' stop-color='%23fff'/%3E%3Cstop offset='.78' stop-color='%23f5f7fa'/%3E%3Cstop offset='1' stop-color='%23e1e6ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Cuse href='%23s' fill='%23fff' stroke='%23fff' stroke-width='9.5' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%2316141a' stroke='%2316141a' stroke-width='3.6' stroke-linejoin='round'/%3E%3Crect x='28' y='8' width='8' height='7' rx='3' fill='%23d4a94e'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%232f648f'/%3E%3Ccircle cx='32' cy='34' r='15.5' fill='%23f4ecd8' stroke='%2316141a' stroke-width='1.2'/%3E%3Cpath d='M32 21 L36.5 34 L32 34 Z' fill='%23d44235'/%3E%3Cpath d='M32 21 L27.5 34 L32 34 Z' fill='%23b53328'/%3E%3Cpath d='M32 47 L36.5 34 L32 34 Z' fill='%2346637a'/%3E%3Cpath d='M32 47 L27.5 34 L32 34 Z' fill='%232c4559'/%3E%3Ccircle cx='32' cy='34' r='2.4' fill='%23f2c44e' stroke='%2316141a' stroke-width='1'/%3E%3Cg transform='translate(-2 -2) matrix(0 -1 -1 0 88 88)'%3E%3Cg clip-path='url(%23p)'%3E%3Cuse href='%23s' fill='%23000' stroke='%23000' stroke-width='9.5' stroke-linejoin='round' opacity='.24'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg transform='matrix(0 -1 -1 0 88 88)'%3E%3Cg clip-path='url(%23p)'%3E%3Cuse href='%23s' fill='url(%23w)' stroke='url(%23w)' stroke-width='9.5' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   --gi-other: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cdefs%3E%3Cg id='s'%3E%3Cpath d='M32 9 L38.5 23 L54 25 L42.5 35.5 L45.5 51 L32 43.5 L18.5 51 L21.5 35.5 L10 25 L25.5 23 Z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' fill='%23fff' stroke='%23fff' stroke-width='9.5' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%2316141a' stroke='%2316141a' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%23d49b38'/%3E%3C/svg%3E");
---gi-card-flat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cdefs%3E%3Cg id='s'%3E%3Crect x='13' y='11' width='29' height='41' rx='4' transform='rotate(-12 28 32)'/%3E%3Crect x='20' y='11' width='30' height='42' rx='4' transform='rotate(6 35 32)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' fill='%23fff' stroke='%23fff' stroke-width='9.5' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%2316141a' stroke='%2316141a' stroke-width='3.6' stroke-linejoin='round'/%3E%3Crect x='13' y='11' width='29' height='41' rx='4' transform='rotate(-12 28 32)' fill='%238a2626'/%3E%3Cg transform='rotate(6 35 32)'%3E%3Crect x='20' y='11' width='30' height='42' rx='4' fill='%23b83b3b'/%3E%3Crect x='23' y='14' width='24' height='36' rx='2' fill='none' stroke='%23ffe6dd' stroke-width='1.3' stroke-opacity='.55'/%3E%3Cpath d='M35 22 L42 32 L35 42 L28 32 Z' fill='%23fff5ea'/%3E%3Cpath d='M26.5 17.5 L28.2 20 L26.5 22.5 L24.8 20 Z' fill='%23fff5ea' opacity='.9'/%3E%3C/g%3E%3C/svg%3E");
+  --gi-card-flat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cdefs%3E%3Cg id='s'%3E%3Crect x='13' y='11' width='29' height='41' rx='4' transform='rotate(-12 28 32)'/%3E%3Crect x='20' y='11' width='30' height='42' rx='4' transform='rotate(6 35 32)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' fill='%23fff' stroke='%23fff' stroke-width='9.5' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%2316141a' stroke='%2316141a' stroke-width='3.6' stroke-linejoin='round'/%3E%3Crect x='13' y='11' width='29' height='41' rx='4' transform='rotate(-12 28 32)' fill='%238a2626'/%3E%3Cg transform='rotate(6 35 32)'%3E%3Crect x='20' y='11' width='30' height='42' rx='4' fill='%23b83b3b'/%3E%3Crect x='23' y='14' width='24' height='36' rx='2' fill='none' stroke='%23ffe6dd' stroke-width='1.3' stroke-opacity='.55'/%3E%3Cpath d='M35 22 L42 32 L35 42 L28 32 Z' fill='%23fff5ea'/%3E%3Cpath d='M26.5 17.5 L28.2 20 L26.5 22.5 L24.8 20 Z' fill='%23fff5ea' opacity='.9'/%3E%3C/g%3E%3C/svg%3E");
   --gi-card-l-flat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cdefs%3E%3Cg id='s'%3E%3Crect x='22' y='11' width='29' height='41' rx='4' transform='rotate(12 36 32)'/%3E%3Crect x='14' y='11' width='30' height='42' rx='4' transform='rotate(-6 29 32)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' fill='%23fff' stroke='%23fff' stroke-width='9.5' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%2316141a' stroke='%2316141a' stroke-width='3.6' stroke-linejoin='round'/%3E%3Crect x='22' y='11' width='29' height='41' rx='4' transform='rotate(12 36 32)' fill='%238a2626'/%3E%3Cg transform='rotate(-6 29 32)'%3E%3Crect x='14' y='11' width='30' height='42' rx='4' fill='%23b83b3b'/%3E%3Crect x='17' y='14' width='24' height='36' rx='2' fill='none' stroke='%23ffe6dd' stroke-width='1.3' stroke-opacity='.55'/%3E%3Cpath d='M29 22 L36 32 L29 42 L22 32 Z' fill='%23fff5ea'/%3E%3Cpath d='M37.5 17.5 L39.2 20 L37.5 22.5 L35.8 20 Z' fill='%23fff5ea' opacity='.9'/%3E%3C/g%3E%3C/svg%3E");
   --gi-puzzle-flat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cdefs%3E%3Cg id='s'%3E%3Cpath d='M13 21 H22 C20 15 22 11 27 11 C32 11 34 15 32 21 H41 Q43 21 43 23 V32 C49 30 53 32 53 37 C53 42 49 44 43 42 V51 Q43 53 41 53 H32 C34 47 32 43 27 43 C22 43 20 47 22 53 H13 Q11 53 11 51 V23 Q11 21 13 21 Z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' fill='%23fff' stroke='%23fff' stroke-width='9.5' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%2316141a' stroke='%2316141a' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%2330628a'/%3E%3Cpath d='M15 30 Q15 24.5 20.5 24.5' fill='none' stroke='%23a6d8f5' stroke-opacity='.5' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='27' cy='15.5' r='2' fill='%23a6d8f5' fill-opacity='.55'/%3E%3C/svg%3E");
   --gi-rpg-flat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cdefs%3E%3Cg id='s'%3E%3Cellipse cx='32' cy='46' rx='22' ry='7.5'/%3E%3Cpath d='M17 45 C20 35 23 22 31 14 C35 10 42 10 45 14 C41 14 39 17 39 22 C41 31 44 38 47 45 Z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' fill='%23fff' stroke='%23fff' stroke-width='9.5' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%2316141a' stroke='%2316141a' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cellipse cx='32' cy='46' rx='22' ry='7.5' fill='%236c4688'/%3E%3Cpath d='M17 45 C20 35 23 22 31 14 C35 10 42 10 45 14 C41 14 39 17 39 22 C41 31 44 38 47 45 Z' fill='%238a5fa8'/%3E%3Cpath d='M18 42 Q32 47 46 42 L47 46 Q32 51 17 46 Z' fill='%23f2c44e' stroke='%2316141a' stroke-width='1.1'/%3E%3Crect x='29' y='43.5' width='6' height='4.5' rx='1' fill='%23fff1b8' stroke='%2316141a' stroke-width='1.1'/%3E%3Cpath d='M30 23 L31.7 27.8 L36.5 29.5 L31.7 31.2 L30 36 L28.3 31.2 L23.5 29.5 L28.3 27.8 Z' fill='%23fff4bf'/%3E%3Ccircle cx='36.5' cy='20.5' r='1.6' fill='%23fff4bf'/%3E%3C/svg%3E");
@@ -425,6 +575,7 @@ body #wrapper {
   --gi-survival-flat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cdefs%3E%3Cg id='s'%3E%3Cpath d='M32 8 C35 16 47 22 47 35 C47 44 40 50 32 50 C24 50 17 44 17 35 C17 28 21 23 23 20 C23 24 25 26 27 26 C25 19 29 13 32 8 Z'/%3E%3Crect x='15' y='46' width='34' height='6' rx='3' transform='rotate(-11 32 49)'/%3E%3Crect x='15' y='46' width='34' height='6' rx='3' transform='rotate(11 32 49)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' fill='%23fff' stroke='%23fff' stroke-width='9.5' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%2316141a' stroke='%2316141a' stroke-width='3.6' stroke-linejoin='round'/%3E%3Crect x='15' y='46' width='34' height='6' rx='3' transform='rotate(-11 32 49)' fill='%236b4226'/%3E%3Crect x='15' y='46' width='34' height='6' rx='3' transform='rotate(11 32 49)' fill='%23855432'/%3E%3Cpath d='M32 8 C35 16 47 22 47 35 C47 44 40 50 32 50 C24 50 17 44 17 35 C17 28 21 23 23 20 C23 24 25 26 27 26 C25 19 29 13 32 8 Z' fill='%23df5629'/%3E%3Cpath d='M32 21 C34 26 42 30 42 38 C42 44 37.5 48 32 48 C26.5 48 22 44 22 38 C22 32 25 29 26.5 27 C27 30 28.5 31 30 31 C29 26 30.5 23 32 21 Z' fill='%23f7a936'/%3E%3Cpath d='M32 33 C34 36 37 38 37 42 C37 45 34.8 47 32 47 C29.2 47 27 45 27 42 C27 38 30 36 32 33 Z' fill='%23fff2ae'/%3E%3C/svg%3E");
   --gi-simulation-flat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cdefs%3E%3Cg id='s'%3E%3Crect x='12' y='48' width='22' height='6' rx='2'/%3E%3Crect x='19' y='13' width='8' height='36' rx='1.5'/%3E%3Cpath d='M19 15 L23 8 L27 15 Z'/%3E%3Crect x='9' y='15' width='45' height='7' rx='2'/%3E%3Crect x='9' y='18' width='9' height='8' rx='1.5'/%3E%3Crect x='43.5' y='21' width='3' height='15'/%3E%3Crect x='36' y='35' width='18' height='12' rx='2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' fill='%23fff' stroke='%23fff' stroke-width='9.5' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%2316141a' stroke='%2316141a' stroke-width='3.6' stroke-linejoin='round'/%3E%3Crect x='44' y='21' width='2' height='14.5' fill='%232e3c48'/%3E%3Crect x='36' y='35' width='18' height='12' rx='2' fill='%23c9884f'/%3E%3Crect x='42.5' y='35' width='4' height='12' fill='%23f5dfba'/%3E%3Crect x='12' y='48' width='22' height='6' rx='2' fill='%234c6275'/%3E%3Crect x='19' y='13' width='8' height='36' rx='1.5' fill='%23f2b938'/%3E%3Cpath d='M19 25 L27 31 M19 37 L27 43' stroke='%23a67311' stroke-width='1.8'/%3E%3Cpath d='M19 15 L23 8 L27 15 Z' fill='%23f2b938'/%3E%3Crect x='9' y='15' width='45' height='7' rx='2' fill='%23f2b938'/%3E%3Cpath d='M28 15 L34 22 M39 15 L45 22' stroke='%23a67311' stroke-width='1.8'/%3E%3Crect x='9' y='18' width='9' height='8' rx='1.5' fill='%234c6275'/%3E%3C/svg%3E");
   --gi-adventure-flat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 72 72'%3E%3Cdefs%3E%3Cg id='s'%3E%3Ccircle cx='32' cy='34' r='20'/%3E%3Crect x='28' y='8' width='8' height='7' rx='3'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' fill='%23fff' stroke='%23fff' stroke-width='9.5' stroke-linejoin='round'/%3E%3Cuse href='%23s' fill='%2316141a' stroke='%2316141a' stroke-width='3.6' stroke-linejoin='round'/%3E%3Crect x='28' y='8' width='8' height='7' rx='3' fill='%23d4a94e'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%232f648f'/%3E%3Ccircle cx='32' cy='34' r='15.5' fill='%23f4ecd8' stroke='%2316141a' stroke-width='1.2'/%3E%3Cpath d='M32 21 L36.5 34 L32 34 Z' fill='%23d44235'/%3E%3Cpath d='M32 21 L27.5 34 L32 34 Z' fill='%23b53328'/%3E%3Cpath d='M32 47 L36.5 34 L32 34 Z' fill='%2346637a'/%3E%3Cpath d='M32 47 L27.5 34 L32 34 Z' fill='%232c4559'/%3E%3Ccircle cx='32' cy='34' r='2.4' fill='%23f2c44e' stroke='%2316141a' stroke-width='1'/%3E%3C/svg%3E");
+
   display: grid !important;
   grid-template-columns: var(--vis) var(--vis) var(--cart-w) !important;
   justify-content: center;
@@ -437,7 +588,7 @@ body #wrapper {
   background: transparent !important;
 }
 
-/* Routed walnut shelf planks spanning wall-to-wall (no shelf drop shadow) */
+/* Routed walnut shelf planks spanning wall-to-wall */
 #wrapper .user_game_grid::before {
   content: "";
   position: absolute;
@@ -471,7 +622,6 @@ body #wrapper {
     0 calc(var(--pad-top) + var(--cart-h) - 18px) / 100% var(--row-h) repeat-y;
 }
 
-/* Keep any hidden itch.io spacer nodes out of grid flow */
 #wrapper .user_game_grid > :not(.game_cell) {
   display: none !important;
 }
@@ -606,7 +756,7 @@ body #wrapper {
   transition: opacity 0.18s ease;
 }
 
-/* Front SNES cartridge face + rightward cast shadow onto the cartridge behind it */
+/* Front SNES cartridge face */
 #wrapper .user_game_grid .game_thumb > a {
   display: block;
   z-index: 1;
@@ -885,7 +1035,7 @@ body #wrapper {
     rotate 0.24s ease;
 }
 
-/* Chamfered manila tag + reinforcement washer + brass grommet */
+/* Chamfered matte manila tag + reinforcement washer + brass grommet */
 #wrapper .user_game_grid .game_cell_data::after {
   content: "";
   position: absolute;
@@ -893,12 +1043,12 @@ body #wrapper {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle 3.5px at 50% 12px, #261a12 0 3.5px, #9e732b 3.5px 5.5px, #e3c275 5.5px 7px, transparent 7.5px),
+    radial-gradient(circle 3.5px at 50% 12px, #261a12 0 3.5px, #9e732b 3.5px 5.5px, #d4b46c 5.5px 7px, transparent 7.5px),
     radial-gradient(circle 10px at 50% 12px, #d9bc8c 0 9.5px, rgba(160, 120, 70, 0.45) 10px, transparent 10.6px),
     repeating-linear-gradient(90deg, #bba47e 0 4px, transparent 4px 7px) 50% calc(100% - 7px) / 80% 1px no-repeat,
     repeating-linear-gradient(180deg, transparent 0 15px, rgba(160, 128, 86, 0.14) 15px 16px) 50% 42px / 84% calc(100% - 56px) no-repeat,
-    radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(168, 134, 86, 0.22) 100%),
-    linear-gradient(180deg, #f5ebd5 0%, #e6d4b0 100%);
+    var(--kraft-noise) 0 0 / 160px 160px repeat,
+    #efe3c8;
   clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%, 0 18px);
   filter: drop-shadow(4px 7px 9px rgba(0, 0, 0, 0.6));
   opacity: 0;
@@ -986,7 +1136,7 @@ body #wrapper {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
-  font: 900 10.5px/1 Lato, "Trebuchet MS", "Segoe UI", sans-serif;
+  font: 900 10.5px/1 var(--font-main);
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: transparent;
@@ -1014,7 +1164,7 @@ body #wrapper {
   pointer-events: none;
   background:
     linear-gradient(90deg, transparent 5px, var(--gc) 5px) 0 calc(100% - 2px) / 100% 2.5px no-repeat,
-    linear-gradient(180deg, #ffffff 0%, #f7f9fc 74%, #e6ebf2 100%);
+    #f7f7f5;
   clip-path: polygon(5px 0, 100% 0, 100% 100%, 4px 100%, 0 76%, 4px 54%, 1px 30%, 5px 12%);
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
   transform-origin: 100% 50%;
@@ -1040,7 +1190,7 @@ body #wrapper {
   transition: filter 0.25s ease, scale 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 
-/* --- Auto-adjusting Col 3 left-flip (skips non-.game_cell & hidden games) --- */
+/* --- Auto-adjusting Col 3 left-flip --- */
 #wrapper .user_game_grid > .game_cell:nth-child(3n of .game_cell:not(.hidden):not(.is_hidden):not(.hidden_game):not(.hidden_cell):not([hidden]):not([style*="display: none"]):not([style*="display:none"])) {
   --tilt: 5.5deg;
 }
@@ -1141,6 +1291,7 @@ body #wrapper {
     100% 100%, 0 100%
   );
 }
+
 #wrapper .user_game_grid > .game_cell:is(:hover, :focus-within) .game_thumb > a::before {
   animation: cartGlintSweep 0.62s cubic-bezier(0.22, 0.61, 0.36, 1) 0.04s 1 both;
 }
@@ -1185,7 +1336,6 @@ body #wrapper {
   transition: opacity 0.2s ease 0.04s;
 }
 
-/* Back twine strand (restore visibility + lift on hover) */
 #wrapper .user_game_grid > .game_cell:is(:hover, :focus-within)::after {
   opacity: 1;
   translate: 0 var(--lift);
@@ -1288,7 +1438,7 @@ body #wrapper {
       inset -2px 0 3px -1px rgba(54, 57, 94, 0.26),
       0 -1px 0 #f4f5ff;
   }
-#wrapper .user_game_grid > .game_cell::after,
+  #wrapper .user_game_grid > .game_cell::after,
   #wrapper .user_game_grid > .game_cell:nth-child(3n of .game_cell:not(.hidden):not(.is_hidden):not(.hidden_game):not(.hidden_cell):not([hidden]):not([style*="display: none"]):not([style*="display:none"]))::after {
     content: "";
     position: absolute;
@@ -1343,7 +1493,8 @@ body #wrapper {
     background:
       repeating-linear-gradient(90deg, #bba47e 0 4px, transparent 4px 7px) 50% calc(100% - 7px) / 90% 1px no-repeat,
       repeating-linear-gradient(180deg, transparent 0 15px, rgba(160, 128, 86, 0.14) 15px 16px) 50% 24px / 92% calc(100% - 36px) no-repeat,
-      linear-gradient(180deg, #f5ebd5 0%, #e6d4b0 100%);
+      var(--kraft-noise) 0 0 / 160px 160px repeat,
+      #efe3c8;
     clip-path: none;
     border: 1px solid #bba47e;
     border-radius: 3px;
@@ -1366,7 +1517,7 @@ body #wrapper {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font: 900 10px/1.2 Lato, "Trebuchet MS", "Segoe UI", sans-serif;
+    font: 900 10px/1.2 var(--font-main);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--gt);
@@ -1398,11 +1549,10 @@ body #wrapper {
     content: none;
   }
 }
+
 /* ===================================================================
 9. SIDE-BY-SIDE LAYOUT, FOCUS BACKDROP & FORWARD-FLIPPING ENVELOPES
    =================================================================== */
-
-/* Desktop 2-column wall layout: Game Archive (left) + Collections (right) */
 #wrapper .user_page {
   position: relative;
   display: grid;
@@ -1461,14 +1611,12 @@ body #wrapper {
 
 /* --- Deep-Recessed Walnut Collections Cabinet --- */
 #wrapper section.collections {
-  /* --- Envelope leaning knobs (negative = leans forward toward you) --- */
   --env-lean: -8deg;   /* resting forward lean */
   --env-open: -34deg;  /* hover forward swing */
 
   --brass-screw-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='b' cx='36%25' cy='30%25' r='70%25'%3E%3Cstop offset='0' stop-color='%23f2dfa6'/%3E%3Cstop offset='.42' stop-color='%23be9649'/%3E%3Cstop offset='.82' stop-color='%237d591e'/%3E%3Cstop offset='1' stop-color='%234a310c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12.8' r='10.4' fill='%23140a04' opacity='.75'/%3E%3Ccircle cx='12' cy='12' r='9.6' fill='url(%23b)' stroke='%23362109' stroke-width='1.1'/%3E%3Ccircle cx='12' cy='12' r='8.4' fill='none' stroke='%23f7e7b5' stroke-width='.6' opacity='.35'/%3E%3Cg transform='rotate(32 12 12)'%3E%3Cpath d='M12 6.8 V17.2 M6.8 12 H17.2' stroke='%23f0d894' stroke-width='2.7' stroke-linecap='round' opacity='.42' transform='translate(.6 .7)'/%3E%3Cpath d='M12 6.4 V17.6 M6.4 12 H17.6' stroke='%23261506' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M12 7.2 V16.8 M7.2 12 H16.8' stroke='%23120902' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
   --brass-screw-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='b' cx='36%25' cy='30%25' r='70%25'%3E%3Cstop offset='0' stop-color='%23f2dfa6'/%3E%3Cstop offset='.42' stop-color='%23be9649'/%3E%3Cstop offset='.82' stop-color='%237d591e'/%3E%3Cstop offset='1' stop-color='%234a310c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12.8' r='10.4' fill='%23140a04' opacity='.75'/%3E%3Ccircle cx='12' cy='12' r='9.6' fill='url(%23b)' stroke='%23362109' stroke-width='1.1'/%3E%3Ccircle cx='12' cy='12' r='8.4' fill='none' stroke='%23f7e7b5' stroke-width='.6' opacity='.35'/%3E%3Cg transform='rotate(61 12 12)'%3E%3Cpath d='M12 6.8 V17.2 M6.8 12 H17.2' stroke='%23f0d894' stroke-width='2.7' stroke-linecap='round' opacity='.42' transform='translate(.6 .7)'/%3E%3Cpath d='M12 6.4 V17.6 M6.4 12 H17.6' stroke='%23261506' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M12 7.2 V16.8 M7.2 12 H16.8' stroke='%23120902' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
   --string-tie: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3CradialGradient id='d' cx='38%25' cy='32%25' r='68%25'%3E%3Cstop offset='0' stop-color='%23c89c66'/%3E%3Cstop offset='.65' stop-color='%239b6d3c'/%3E%3Cstop offset='1' stop-color='%236b4620'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M25 26 C31 32 37 36 42 43' fill='none' stroke='%232a180a' stroke-width='2.4' stroke-linecap='round' opacity='.35'/%3E%3Cpath d='M24 24 C30 30 36 35 41 42' fill='none' stroke='%23785530' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M24 24 C30 30 36 35 41 42' fill='none' stroke='%23cfa977' stroke-width='1' stroke-dasharray='2 2' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='24.5' r='11.5' fill='%23211206' opacity='.36'/%3E%3Ccircle cx='22' cy='23' r='11' fill='url(%23d)' stroke='%23563718' stroke-width='1'/%3E%3Ccircle cx='22' cy='23' r='8.5' fill='none' stroke='%23e8cca1' stroke-width='.65' stroke-opacity='.42'/%3E%3Cpath d='M13.5 18.5 C16 14 27 13.5 30.5 18 C33 21.5 30 29.5 24 31 C18 32 12 27 13.5 18.5 Z' fill='none' stroke='%235c3e1e' stroke-width='2.3' opacity='.65'/%3E%3Cpath d='M14 19 C17 15 26.5 14.5 29.5 18.5 C31.5 21.5 29 28.5 24 29.8 C18.5 30.8 13.2 26 14 19 Z' fill='none' stroke='%23c49d68' stroke-width='1.2'/%3E%3Ccircle cx='22' cy='23' r='3.6' fill='%23b58c44' stroke='%23472d0e' stroke-width='.9'/%3E%3Ccircle cx='22' cy='23' r='1.7' fill='%232b1a0a'/%3E%3C/svg%3E");
-  --kraft-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28  0 0 0 0 0.17  0 0 0 0 0.07  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
 
   grid-column: 3 / 4;
   grid-row: 3;
@@ -1514,6 +1662,7 @@ body #wrapper {
   filter: brightness(0.42);
 }
 
+/* Brushed brass plaque + staggered periodic glint sweep (faster 3.8s cycle) */
 #wrapper section.collections::before {
   content: "COLLECTIONS";
   position: absolute;
@@ -1524,9 +1673,9 @@ body #wrapper {
   pointer-events: none;
   white-space: nowrap;
   padding: 9px 26px 8px;
-  font: 700 12px/1 Lato, "Trebuchet MS", "Segoe UI", sans-serif;
-  letter-spacing: 0.22em;
-  text-indent: 0.22em;
+  font: 700 11.5px/1 var(--font-main);
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
   color: #291a0a;
   text-shadow: 0 1px 0 rgba(255, 240, 198, 0.42);
   border: 1px solid #4d3412;
@@ -1534,33 +1683,32 @@ body #wrapper {
   background:
     var(--brass-screw-b) 7px 50% / 9px 9px no-repeat,
     var(--brass-screw-a) calc(100% - 7px) 50% / 9px 9px no-repeat,
-    linear-gradient(125deg, rgba(255, 244, 210, 0.14) 0%, transparent 45%, rgba(35, 20, 4, 0.16) 100%),
-    linear-gradient(180deg, #cfb372 0%, #ba9850 38%, #a37f38 76%, #8c6a2a 100%);
+    linear-gradient(
+      115deg,
+      transparent 0% 42%,
+      rgba(255, 248, 220, 0.34) 47%,
+      rgba(255, 252, 234, 0.56) 50%,
+      rgba(255, 248, 220, 0.34) 53%,
+      transparent 58% 100%
+    ) 100% 0 / 280% 100% no-repeat,
+    linear-gradient(
+      125deg,
+      rgba(255, 244, 208, 0.26) 0%,
+      transparent 38%,
+      rgba(255, 244, 208, 0.14) 54%,
+      rgba(64, 38, 8, 0.18) 100%
+    ) 0 0 / 100% 100% no-repeat,
+    linear-gradient(180deg, #e2c374 0%, #c49b46 48%, #977129 100%) 0 0 / 100% 100% no-repeat;
   box-shadow:
-    inset 0 1px 0 rgba(255, 244, 212, 0.48),
-    inset 0 -1px 1px rgba(56, 33, 8, 0.65),
-    0 2px 6px rgba(0, 0, 0, 0.68);
+    inset 0 1px 0 rgba(255, 246, 214, 0.55),
+    inset 0 -1px 0 rgba(56, 33, 8, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.62);
+  animation: brassGlintSm 3.8s ease-in-out 0.65s infinite;
 }
 
-#wrapper section.collections::after {
-  content: "";
-  position: absolute;
-  top: 55px;
-  left: 0;
-  right: 0;
-  height: 22px;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(79, 53, 18, 0.45) 0%,
-      rgba(186, 149, 76, 0.5) 22%,
-      rgba(214, 182, 112, 0.68) 50%,
-      rgba(186, 149, 76, 0.5) 78%,
-      rgba(79, 53, 18, 0.45) 100%
-    ) 0 0 / 100% 1px no-repeat,
-    radial-gradient(ellipse 64% 100% at 50% 0%, rgba(255, 222, 165, 0.12) 0%, rgba(255, 198, 120, 0.03) 55%, transparent 100%);
+@keyframes brassGlintSm {
+  0%, 48% { background-position: 7px 50%, calc(100% - 7px) 50%, 100% 0, 0 0, 0 0; }
+  82%, 100% { background-position: 7px 50%, calc(100% - 7px) 50%, 0% 0, 0 0, 0 0; }
 }
 
 /* Give peeking cards headroom below the shelf above */
@@ -1574,7 +1722,7 @@ body #wrapper {
   transition: filter 0.24s ease;
 }
 
-/* Routed walnut inner shelf matching Game Archive (no shelf drop shadow) */
+/* Routed walnut inner shelf matching Game Archive */
 #wrapper section.collections .collection_row::after {
   content: "";
   position: absolute;
@@ -1624,7 +1772,7 @@ body #wrapper {
   z-index: 35;
   padding: 0;
   color: #efe3c6;
-  font: 600 11px/1.2 Lato, "Trebuchet MS", "Segoe UI", sans-serif;
+  font: 600 11px/1.2 var(--font-main);
   letter-spacing: 0.04em;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1651,7 +1799,7 @@ body #wrapper {
   overflow: visible !important;
 }
 
-/* Back kraft folder wall (sits behind peeking cards) */
+/* Back flat matte kraft folder wall */
 #wrapper section.collections .collection_row > .inner_column::before {
   content: "";
   position: absolute;
@@ -1662,10 +1810,10 @@ body #wrapper {
   border: 1px solid #4a3216;
   border-top: 0;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 2.5 L1.2 0.5 L35 0.5 L41 12.5 L98.8 12.5 L100 14.5' fill='none' stroke='%23f2dfb6' stroke-opacity='0.6' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 2.5 L1.2 0.5 L35 0.5 L41 12.5 L98.8 12.5 L100 14.5' fill='none' stroke='%23f2dfb6' stroke-opacity='0.38' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
     var(--kraft-noise) 0 0 / 180px 180px repeat,
-    linear-gradient(180deg, rgba(255, 240, 200, 0.14) 0%, transparent 12%, rgba(24, 14, 4, 0.42) 100%),
-    linear-gradient(180deg, #b89562 0%, #95703e 42%, #664722 100%);
+    linear-gradient(180deg, transparent 55%, rgba(24, 14, 4, 0.16) 100%),
+    #ad8a58;
   clip-path: polygon(
     0% 2%,
     1.2% 0%,
@@ -1680,7 +1828,7 @@ body #wrapper {
   filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
 }
 
-/* Front kraft pocket: stitched dashed border + ruled ledger lines + leaning knob */
+/* Front flat matte kraft pocket */
 #wrapper section.collections .collection_row > .inner_column::after {
   content: "";
   position: absolute;
@@ -1689,28 +1837,26 @@ body #wrapper {
   pointer-events: none;
   border-radius: 2px 2px 3px 3px;
   border: 1px solid #6a4c28;
-  border-top: 2px solid #f0ddb8;
+  border-top: 2px solid #e7d1a8;
   clip-path: polygon(0 4px, 24% 4px, 34% 11px, 66% 11px, 76% 4px, 100% 4px, 100% 100%, 0 100%);
   background:
     var(--string-tie) calc(100% - 8px) 58% / 34px 34px no-repeat,
-    /* Stitched archival dotted trim along bottom & sides */
     repeating-linear-gradient(90deg, rgba(102, 68, 30, 0.48) 0 4px, transparent 4px 7px)
       50% calc(100% - 6px) / calc(100% - 16px) 1px no-repeat,
     repeating-linear-gradient(180deg, rgba(102, 68, 30, 0.36) 0 4px, transparent 4px 7px)
       7px 14px / 1px calc(100% - 22px) no-repeat,
     repeating-linear-gradient(180deg, rgba(102, 68, 30, 0.36) 0 4px, transparent 4px 7px)
       calc(100% - 7px) 14px / 1px calc(100% - 22px) no-repeat,
-    /* Subtle ruled filing lines */
     repeating-linear-gradient(180deg, transparent 0 13px, rgba(96, 62, 24, 0.14) 13px 14px)
       12px 16px / calc(100% - 58px) calc(100% - 26px) no-repeat,
     var(--kraft-noise) 0 0 / 180px 180px repeat,
-    linear-gradient(90deg, rgba(64, 39, 14, 0.24) 0 5px, transparent 5px calc(100% - 5px), rgba(64, 39, 14, 0.24) calc(100% - 5px)),
-    linear-gradient(168deg, #ead4aa 0%, #d8b984 48%, #c29c64 88%, #ad864f 100%);
+    linear-gradient(90deg, rgba(64, 39, 14, 0.1) 0 3px, transparent 3px calc(100% - 3px), rgba(64, 39, 14, 0.1) calc(100% - 3px)),
+    #d6b885;
   box-shadow:
-    inset 0 2px 2px rgba(255, 250, 234, 0.62),
-    inset 0 -9px 14px rgba(64, 38, 12, 0.34),
-    0 -6px 12px rgba(0, 0, 0, 0.52),
-    0 8px 16px rgba(0, 0, 0, 0.65);
+    inset 0 1px 0 rgba(255, 248, 228, 0.35),
+    inset 0 -4px 8px rgba(64, 38, 12, 0.14),
+    0 -4px 9px rgba(0, 0, 0, 0.38),
+    0 6px 12px rgba(0, 0, 0, 0.5);
   transform-origin: 50% 100%;
   transform: perspective(360px) rotateX(var(--env-lean));
   transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease, box-shadow 0.3s ease;
@@ -1719,15 +1865,14 @@ body #wrapper {
 #wrapper section.collections .collection_row:hover > .inner_column::after,
 #wrapper section.collections .collection_row:focus-within > .inner_column::after {
   transform: perspective(360px) rotateX(var(--env-open));
-  filter: brightness(1.07);
+  filter: brightness(1.04);
   box-shadow:
-    inset 0 3px 3px rgba(255, 252, 238, 0.8),
-    inset 0 -10px 14px rgba(56, 32, 10, 0.38),
-    0 -14px 20px rgba(0, 0, 0, 0.38),
-    0 16px 24px rgba(0, 0, 0, 0.82);
+    inset 0 1px 0 rgba(255, 248, 228, 0.45),
+    inset 0 -5px 9px rgba(56, 32, 10, 0.18),
+    0 -10px 16px rgba(0, 0, 0, 0.3),
+    0 12px 18px rgba(0, 0, 0, 0.68);
 }
 
-/* Label sits above front pocket (15 > 5) & below fanned cards (20) */
 #wrapper section.collections .collection_row h2 {
   position: absolute;
   left: 11px;
@@ -1752,34 +1897,29 @@ body #wrapper {
   transform: perspective(360px) rotateX(var(--env-open)) rotateZ(-1deg);
 }
 
-/* Gummed archival index slip + red filing stripe + dotted rule */
+/* Gummed archival index slip */
 #wrapper section.collections .collection_row h2 a {
   position: relative;
   display: block;
-  padding: 5px 8px 6px 11px;
+  padding: 5px 8px 6px 10px;
   background:
-    repeating-linear-gradient(90deg, rgba(156, 126, 82, 0.55) 0 3px, transparent 3px 6px)
+    repeating-linear-gradient(90deg, rgba(156, 126, 82, 0.5) 0 3px, transparent 3px 6px)
       50% calc(100% - 3px) / calc(100% - 10px) 1px no-repeat,
     var(--kraft-noise) 0 0 / 160px 160px repeat,
-    linear-gradient(180deg, #fcf7ea 0%, #efe3c6 100%);
+    #f5ecda;
   color: #291a0a !important;
-  font: 700 11px/1.25 Lato, "Trebuchet MS", "Segoe UI", sans-serif;
+  font: 700 11px/1.25 var(--font-main);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
   border: 1px solid #9c7e52;
   border-left: 9px solid #b33624;
-  padding-left: 10px;
   border-radius: 2px;
-  box-shadow:
-    inset 0 0 0 2px rgba(252, 247, 234, 0.8),
-    inset 0 -2px 0 rgba(145, 108, 60, 0.24),
-    0 2px 5px rgba(34, 19, 5, 0.42);
+  box-shadow: 0 2px 4px rgba(34, 19, 5, 0.34);
   overflow: visible;
   transition: background 0.16s ease, color 0.16s ease;
 }
 
-/* Stretched invisible hit area so clicking anywhere on the folder or "+ MORE" badge opens the collection */
 #wrapper section.collections .collection_row h2 a::after {
   content: "";
   position: absolute;
@@ -1797,7 +1937,6 @@ body #wrapper {
   overflow: visible !important;
 }
 
-/* Keep carousel_wrapper non-blocking and unlayered; fanned cards carry their own z-index */
 #wrapper section.collections .collection_row:hover .carousel_wrapper,
 #wrapper section.collections .collection_row:focus-within .carousel_wrapper {
   z-index: auto;
@@ -1863,7 +2002,7 @@ body #wrapper {
     repeating-linear-gradient(180deg, transparent 0 11px, rgba(154, 120, 74, 0.14) 11px 12px)
       50% 10px / calc(100% - 14px) calc(100% - 18px) no-repeat,
     var(--kraft-noise) 0 0 / 160px 160px repeat,
-    linear-gradient(180deg, #dfd2b2 0%, #c8b691 100%);
+    #d6c8a8;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42);
   opacity: 0;
   translate: 12px 18px;
@@ -1888,7 +2027,7 @@ body #wrapper {
   display: none !important;
 }
 
-/* --- Individual Archival Card (Contained Inside Envelope at Rest, Full Polaroid on Splat) --- */
+/* --- Individual Archival Card --- */
 #wrapper section.collections .collection_row .game_cell {
   --tx: 0px;
   --ty: 24px;
@@ -1909,7 +2048,7 @@ body #wrapper {
   border: 1px solid #a9926b !important;
   background:
     var(--kraft-noise) 0 0 / 160px 160px repeat,
-    linear-gradient(180deg, #fbf6ea 0%, #f1e6cd 100%) !important;
+    #f5ecda !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.82),
     0 4px 10px rgba(0, 0, 0, 0.55) !important;
@@ -1933,8 +2072,8 @@ body #wrapper {
 #wrapper section.collections .collection_row .game_cell:nth-child(2) { --tx: 0px;   --ty: -11px; --rot: 1.5deg;  --sc: 0.94; z-index: 4; }
 #wrapper section.collections .collection_row .game_cell:nth-child(3) { --tx: 26px;  --ty: -5px;  --rot: 8.5deg;  --sc: 0.92; z-index: 3; }
 #wrapper section.collections .collection_row .game_cell:nth-child(4) { --tx: -10px; --ty: 2px;   --rot: -3.5deg; --sc: 0.9;  z-index: 2; }
-#wrapper section.collections .collection_row .game_cell:nth-child(5) { --tx: 0px;   --ty: 24px; --rot: 0deg;   --sc: 0.84; z-index: 1; opacity: 0; }
-/* Keep 6th & 7th games hidden at rest, then peek inside the open folder on hover */
+#wrapper section.collections .collection_row .game_cell:nth-child(5) { --tx: 0px;   --ty: 24px;  --rot: 0deg;    --sc: 0.84; z-index: 1; opacity: 0; }
+
 #wrapper section.collections .collection_row .game_cell:nth-child(6),
 #wrapper section.collections .collection_row .game_cell:nth-child(7) {
   right: 49px;
@@ -2044,7 +2183,6 @@ body #wrapper {
   overflow: hidden !important;
 }
 
-/* Dark archival photo-mount corners on each card thumbnail */
 #wrapper section.collections .collection_row .game_cell .game_thumb::after {
   content: "";
   position: absolute;
@@ -2113,7 +2251,7 @@ body #wrapper {
   -webkit-box-orient: vertical;
   overflow: hidden;
   color: #1f1309 !important;
-  font: 700 12px/1.22 Lato, "Trebuchet MS", "Segoe UI", sans-serif !important;
+  font: 700 12px/1.22 var(--font-main) !important;
   text-decoration: none !important;
   visibility: visible !important;
   opacity: 1 !important;
@@ -2123,7 +2261,6 @@ body #wrapper {
   color: #9e371a !important;
 }
 
-/* Edge-to-edge kraft footer band separating author from title */
 #wrapper section.collections .collection_row .game_cell .game_author {
   display: block !important;
   width: auto !important;
@@ -2131,7 +2268,7 @@ body #wrapper {
   padding: 5px 8px 6px 11px !important;
   background:
     var(--kraft-noise) 0 0 / 160px 160px repeat,
-    linear-gradient(180deg, #e2d1ae 0%, #d9c49b 100%) !important;
+    #decba4 !important;
   border-top: 1px solid #b39a70 !important;
   border-radius: 0 0 2px 2px !important;
   visibility: visible !important;
@@ -2144,7 +2281,7 @@ body #wrapper {
   text-overflow: ellipsis;
   white-space: nowrap;
   color: #4f3922 !important;
-  font: 600 9.5px/1.25 "Courier New", Courier, monospace !important;
+  font: 600 9.5px/1.25 var(--font-label) !important;
   text-decoration: none !important;
   visibility: visible !important;
   opacity: 1 !important;
@@ -2165,16 +2302,13 @@ body #wrapper {
     display: block;
   }
 
+  #wrapper .user_page::after,
   #wrapper section.collections .collection_row::before,
   #wrapper section.collections .collection_row::after,
   #wrapper section.collections .collection_row > .inner_column::before,
   #wrapper section.collections .collection_row > .inner_column::after,
   #wrapper section.collections .carousel_wrapper::before,
   #wrapper section.collections .game_list::before {
-    display: none !important;
-  }
-
-  #wrapper .user_page::after {
     display: none !important;
   }
 
@@ -2192,13 +2326,6 @@ body #wrapper {
 
   #wrapper section.collections .collection_row > .inner_column {
     height: auto;
-  }
-
-  #wrapper section.collections .collection_row::before,
-  #wrapper section.collections .collection_row > .inner_column::before,
-  #wrapper section.collections .collection_row > .inner_column::after,
-  #wrapper section.collections .carousel_wrapper::before {
-    display: none !important;
   }
 
   #wrapper section.collections .collection_row h2 {
@@ -2250,432 +2377,9 @@ body #wrapper {
   }
 }
 
-/* Drop the overhead spotlight cones and bright gold hairlines */
-#wrapper .game_column::after,
-#wrapper section.collections::after {
-  display: none;
-}
-
-/* Brushed brass plaques + staggered periodic glint sweep */
-#wrapper .game_column::before {
-  font: 700 13.5px/1 var(--font-main);
-  letter-spacing: 0.16em;
-  text-indent: 0.16em;
-  background:
-    var(--brass-screw-b) 11px 50% / 10px 10px no-repeat,
-    var(--brass-screw-a) calc(100% - 11px) 50% / 10px 10px no-repeat,
-    linear-gradient(
-      115deg,
-      transparent 0% 42%,
-      rgba(255, 248, 220, 0.34) 47%,
-      rgba(255, 252, 234, 0.56) 50%,
-      rgba(255, 248, 220, 0.34) 53%,
-      transparent 58% 100%
-    ) 100% 0 / 280% 100% no-repeat,
-    linear-gradient(
-      125deg,
-      rgba(255, 244, 208, 0.26) 0%,
-      transparent 38%,
-      rgba(255, 244, 208, 0.14) 54%,
-      rgba(64, 38, 8, 0.18) 100%
-    ) 0 0 / 100% 100% no-repeat,
-    linear-gradient(180deg, #e2c374 0%, #c49b46 48%, #977129 100%) 0 0 / 100% 100% no-repeat;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 246, 214, 0.55),
-    inset 0 -1px 0 rgba(56, 33, 8, 0.65),
-    0 2px 6px rgba(0, 0, 0, 0.62);
-  animation: brassGlintLg 9s ease-in-out infinite;
-}
-
-#wrapper section.collections::before {
-  font: 700 11.5px/1 var(--font-main);
-  letter-spacing: 0.14em;
-  text-indent: 0.14em;
-  background:
-    var(--brass-screw-b) 7px 50% / 9px 9px no-repeat,
-    var(--brass-screw-a) calc(100% - 7px) 50% / 9px 9px no-repeat,
-    linear-gradient(
-      115deg,
-      transparent 0% 42%,
-      rgba(255, 248, 220, 0.34) 47%,
-      rgba(255, 252, 234, 0.56) 50%,
-      rgba(255, 248, 220, 0.34) 53%,
-      transparent 58% 100%
-    ) 100% 0 / 280% 100% no-repeat,
-    linear-gradient(
-      125deg,
-      rgba(255, 244, 208, 0.26) 0%,
-      transparent 38%,
-      rgba(255, 244, 208, 0.14) 54%,
-      rgba(64, 38, 8, 0.18) 100%
-    ) 0 0 / 100% 100% no-repeat,
-    linear-gradient(180deg, #e2c374 0%, #c49b46 48%, #977129 100%) 0 0 / 100% 100% no-repeat;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 246, 214, 0.55),
-    inset 0 -1px 0 rgba(56, 33, 8, 0.65),
-    0 2px 6px rgba(0, 0, 0, 0.62);
-  animation: brassGlintSm 9s ease-in-out 1.4s infinite;
-}
-
-@keyframes brassGlintLg {
-  0%, 76% { background-position: 11px 50%, calc(100% - 11px) 50%, 100% 0, 0 0, 0 0; }
-  90%, 100% { background-position: 11px 50%, calc(100% - 11px) 50%, 0% 0, 0 0, 0 0; }
-}
-
-@keyframes brassGlintSm {
-  0%, 76% { background-position: 7px 50%, calc(100% - 7px) 50%, 100% 0, 0 0, 0 0; }
-  90%, 100% { background-position: 7px 50%, calc(100% - 7px) 50%, 0% 0, 0 0, 0 0; }
-}
-
 /* ===================================================================
-10. UNIFORM 2-FONT SYSTEM, FLATTER PAPER/KRAFT & MATCHED BIO FRAME
+10. ACCESSIBILITY (Reduced Motion)
    =================================================================== */
-:root {
-  --font-main: Lato, "Trebuchet MS", "Segoe UI", sans-serif;
-  --font-label: Lato, "Trebuchet MS", "Segoe UI", sans-serif;
-}
-
-#wrapper {
-  --kraft-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28  0 0 0 0 0.17  0 0 0 0 0.07  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
-}
-
-/* Remove all Georgia / Courier New fallbacks */
-#profile_header h1 {
-  font: 700 22px/1.1 var(--font-main);
-  letter-spacing: 0.05em;
-}
-
-.custom-i h3,
-.custom-r > div:first-child,
-.custom-a,
-#wrapper .user_links,
-#wrapper section.collections .collection_row .game_cell .game_author a {
-  font-family: var(--font-label) !important;
-}
-
-.custom-i h3 {
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-}
-
-.custom-r > div:first-child {
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-}
-
-.custom-a {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-}
-
-#wrapper .user_links {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.custom-i p,
-.custom-r > div + div {
-  font-family: var(--font-main) !important;
-}
-
-/* Brushed brass plaques + staggered periodic glint sweep */
-#wrapper .game_column::before {
-  font: 700 13.5px/1 var(--font-main);
-  letter-spacing: 0.16em;
-  text-indent: 0.16em;
-  background:
-    var(--brass-screw-b) 11px 50% / 10px 10px no-repeat,
-    var(--brass-screw-a) calc(100% - 11px) 50% / 10px 10px no-repeat,
-    linear-gradient(
-      115deg,
-      transparent 0% 42%,
-      rgba(255, 248, 220, 0.34) 47%,
-      rgba(255, 252, 234, 0.56) 50%,
-      rgba(255, 248, 220, 0.34) 53%,
-      transparent 58% 100%
-    ) 100% 0 / 280% 100% no-repeat,
-    linear-gradient(
-      125deg,
-      rgba(255, 244, 208, 0.26) 0%,
-      transparent 38%,
-      rgba(255, 244, 208, 0.14) 54%,
-      rgba(64, 38, 8, 0.18) 100%
-    ) 0 0 / 100% 100% no-repeat,
-    linear-gradient(180deg, #e2c374 0%, #c49b46 48%, #977129 100%) 0 0 / 100% 100% no-repeat;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 246, 214, 0.55),
-    inset 0 -1px 0 rgba(56, 33, 8, 0.65),
-    0 2px 6px rgba(0, 0, 0, 0.62);
-  animation: brassGlintLg 9s ease-in-out infinite;
-}
-
-#wrapper section.collections::before {
-  font: 700 11.5px/1 var(--font-main);
-  letter-spacing: 0.14em;
-  text-indent: 0.14em;
-  background:
-    var(--brass-screw-b) 7px 50% / 9px 9px no-repeat,
-    var(--brass-screw-a) calc(100% - 7px) 50% / 9px 9px no-repeat,
-    linear-gradient(
-      115deg,
-      transparent 0% 42%,
-      rgba(255, 248, 220, 0.34) 47%,
-      rgba(255, 252, 234, 0.56) 50%,
-      rgba(255, 248, 220, 0.34) 53%,
-      transparent 58% 100%
-    ) 100% 0 / 280% 100% no-repeat,
-    linear-gradient(
-      125deg,
-      rgba(255, 244, 208, 0.26) 0%,
-      transparent 38%,
-      rgba(255, 244, 208, 0.14) 54%,
-      rgba(64, 38, 8, 0.18) 100%
-    ) 0 0 / 100% 100% no-repeat,
-    linear-gradient(180deg, #e2c374 0%, #c49b46 48%, #977129 100%) 0 0 / 100% 100% no-repeat;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 246, 214, 0.55),
-    inset 0 -1px 0 rgba(56, 33, 8, 0.65),
-    0 2px 6px rgba(0, 0, 0, 0.62);
-  animation: brassGlintSm 9s ease-in-out 1.4s infinite;
-}
-
-@keyframes brassGlintLg {
-  0%, 76% { background-position: 11px 50%, calc(100% - 11px) 50%, 100% 0, 0 0, 0 0; }
-  90%, 100% { background-position: 11px 50%, calc(100% - 11px) 50%, 0% 0, 0 0, 0 0; }
-}
-
-@keyframes brassGlintSm {
-  0%, 76% { background-position: 7px 50%, calc(100% - 7px) 50%, 100% 0, 0 0, 0 0; }
-  90%, 100% { background-position: 7px 50%, calc(100% - 7px) 50%, 0% 0, 0 0, 0 0; }
-}
-
-/* --- 2. Bio frame border & top crown matching Game Archive / Collections --- */
-#wrapper .profile_column {
-  position: relative;
-  margin: 12px 0 22px;
-  border: 12px solid;
-  border-color: #3d2618 #2a1a10 #21140c #332014;
-  border-radius: 3px;
-  background:
-    var(--kraft-noise) 0 0 / 180px 180px repeat,
-    #f2e8d4 !important;
-  box-shadow:
-    0 -2px #9e7342,
-    0 -10px #634027,
-    0 -12px #7c5436,
-    0 16px 28px rgba(0, 0, 0, 0.65);
-}
-
-/* Paint inner 2px seam + edge vignette over child rows like .user_links */
-#wrapper .profile_column::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  box-shadow:
-    inset 0 0 0 2px #1a0f09,
-    inset 14px 0 18px -12px rgba(0, 0, 0, 0.28),
-    inset -14px 0 18px -12px rgba(0, 0, 0, 0.28),
-    inset 0 4px 10px -4px rgba(0, 0, 0, 0.24);
-}
-
-.custom-a {
-  background: #241710;
-}
-
-#wrapper .user_links {
-  background:
-    var(--kraft-noise) 0 0 / 160px 160px repeat,
-    #decba4;
-}
-
-/* --- 3. Flat matte kraft folders, index slips & archival cards --- */
-#wrapper section.collections .collection_row > .inner_column::before {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 2.5 L1.2 0.5 L35 0.5 L41 12.5 L98.8 12.5 L100 14.5' fill='none' stroke='%23f2dfb6' stroke-opacity='0.38' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
-    var(--kraft-noise) 0 0 / 180px 180px repeat,
-    linear-gradient(180deg, transparent 55%, rgba(24, 14, 4, 0.16) 100%),
-    #ad8a58;
-}
-
-#wrapper section.collections .collection_row > .inner_column::after {
-  border-top: 2px solid #e7d1a8;
-  background:
-    var(--string-tie) calc(100% - 8px) 58% / 34px 34px no-repeat,
-    repeating-linear-gradient(90deg, rgba(102, 68, 30, 0.48) 0 4px, transparent 4px 7px)
-      50% calc(100% - 6px) / calc(100% - 16px) 1px no-repeat,
-    repeating-linear-gradient(180deg, rgba(102, 68, 30, 0.36) 0 4px, transparent 4px 7px)
-      7px 14px / 1px calc(100% - 22px) no-repeat,
-    repeating-linear-gradient(180deg, rgba(102, 68, 30, 0.36) 0 4px, transparent 4px 7px)
-      calc(100% - 7px) 14px / 1px calc(100% - 22px) no-repeat,
-    repeating-linear-gradient(180deg, transparent 0 13px, rgba(96, 62, 24, 0.14) 13px 14px)
-      12px 16px / calc(100% - 58px) calc(100% - 26px) no-repeat,
-    var(--kraft-noise) 0 0 / 180px 180px repeat,
-    linear-gradient(90deg, rgba(64, 39, 14, 0.1) 0 3px, transparent 3px calc(100% - 3px), rgba(64, 39, 14, 0.1) calc(100% - 3px)),
-    #d6b885;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 248, 228, 0.35),
-    inset 0 -4px 8px rgba(64, 38, 12, 0.14),
-    0 -4px 9px rgba(0, 0, 0, 0.38),
-    0 6px 12px rgba(0, 0, 0, 0.5);
-}
-
-#wrapper section.collections .collection_row:hover > .inner_column::after,
-#wrapper section.collections .collection_row:focus-within > .inner_column::after {
-  filter: brightness(1.04);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 248, 228, 0.45),
-    inset 0 -5px 9px rgba(56, 32, 10, 0.18),
-    0 -10px 16px rgba(0, 0, 0, 0.3),
-    0 12px 18px rgba(0, 0, 0, 0.68);
-}
-
-#wrapper section.collections .collection_row h2 a {
-  background:
-    repeating-linear-gradient(90deg, rgba(156, 126, 82, 0.5) 0 3px, transparent 3px 6px)
-      50% calc(100% - 3px) / calc(100% - 10px) 1px no-repeat,
-    var(--kraft-noise) 0 0 / 160px 160px repeat,
-    #f5ecda;
-  box-shadow: 0 2px 4px rgba(34, 19, 5, 0.34);
-}
-
-#wrapper section.collections .collection_row .game_cell {
-  background:
-    var(--kraft-noise) 0 0 / 160px 160px repeat,
-    #f5ecda !important;
-}
-
-#wrapper section.collections .collection_row .game_cell .game_author {
-  background:
-    var(--kraft-noise) 0 0 / 160px 160px repeat,
-    #decba4 !important;
-}
-
-#wrapper section.collections .collection_row:has(.game_cell:nth-child(6)) .game_list::before {
-  background:
-    repeating-linear-gradient(180deg, transparent 0 11px, rgba(154, 120, 74, 0.14) 11px 12px)
-      50% 10px / calc(100% - 14px) calc(100% - 18px) no-repeat,
-    var(--kraft-noise) 0 0 / 160px 160px repeat,
-    #d6c8a8;
-}
-
-/* --- 4. Flat desktop hang tags & genre strips (mobile icon rules stay intact) --- */
-@media (min-width: 681px) {
-  #wrapper .user_game_grid .game_cell_data::after {
-    background:
-      radial-gradient(circle 3.5px at 50% 12px, #261a12 0 3.5px, #9e732b 3.5px 5.5px, #d4b46c 5.5px 7px, transparent 7.5px),
-      radial-gradient(circle 10px at 50% 12px, #d9bc8c 0 9.5px, rgba(160, 120, 70, 0.45) 10px, transparent 10.6px),
-      repeating-linear-gradient(90deg, #bba47e 0 4px, transparent 4px 7px) 50% calc(100% - 7px) / 80% 1px no-repeat,
-      repeating-linear-gradient(180deg, transparent 0 15px, rgba(160, 128, 86, 0.14) 15px 16px) 50% 42px / 84% calc(100% - 56px) no-repeat,
-      var(--kraft-noise) 0 0 / 160px 160px repeat,
-      #efe3c8;
-  }
-
-  #wrapper .user_game_grid .game_cell .game_cell_data .game_genre::before {
-    background:
-      linear-gradient(90deg, transparent 5px, var(--gc) 5px) 0 calc(100% - 2px) / 100% 2.5px no-repeat,
-      #f7f7f5;
-  }
-}
-
-@media (max-width: 680px) {
-  #wrapper .user_game_grid .game_cell_data::after,
-  #wrapper .user_game_grid > .game_cell:nth-child(3n of .game_cell:not(.hidden):not(.is_hidden):not(.hidden_game):not(.hidden_cell):not([hidden]):not([style*="display: none"]):not([style*="display:none"])) .game_cell_data::after {
-    background:
-      repeating-linear-gradient(90deg, #bba47e 0 4px, transparent 4px 7px) 50% calc(100% - 7px) / 90% 1px no-repeat,
-      repeating-linear-gradient(180deg, transparent 0 15px, rgba(160, 128, 86, 0.14) 15px 16px) 50% 24px / 92% calc(100% - 36px) no-repeat,
-      var(--kraft-noise) 0 0 / 160px 160px repeat,
-      #efe3c8;
-  }
-}
-
-/* --- Bio interactions --- */
-
-/* Quiet accent shift on the ABOUT label when hovering the left blurb */
-.custom-i h3 {
-  transition: color 0.16s ease;
-}
-.custom-i:hover h3 {
-  color: #9e371a;
-}
-
-/* Index-card row highlight without shifting text */
-.custom-r {
-  margin: 0 -8px;
-  padding: 5px 8px;
-  border-radius: 2px;
-  transition: background-color 0.16s ease;
-}
-.custom-r > div:first-child {
-  transition: color 0.16s ease;
-}
-.custom-r:hover {
-  background-color: rgba(214, 184, 133, 0.28);
-}
-.custom-r:hover > div:first-child {
-  color: #9e371a;
-}
-
-/* Raion inset badge: lift + subtle diagonal light sweep on hover */
-.custom-a {
-  position: relative;
-  overflow: hidden;
-  transition:
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.custom-a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 34%,
-    rgba(255, 232, 184, 0.14) 47%,
-    rgba(255, 242, 204, 0.24) 50%,
-    rgba(255, 232, 184, 0.14) 53%,
-    transparent 66%
-  );
-  transform: translateX(-115%);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.custom-a:hover {
-  transform: translateY(-2px);
-  border-color: #3c2618;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 224, 175, 0.26),
-    inset 0 0 0 1px rgba(255, 224, 175, 0.08),
-    0 5px 10px rgba(24, 14, 6, 0.34);
-}
-.custom-a:hover::before {
-  transform: translateX(115%);
-}
-.custom-a img {
-  position: relative;
-  z-index: 1;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.custom-a:hover img {
-  transform: scale(1.04);
-}
-
-/* Tactile icon tilt on bottom kraft links */
-#wrapper .user_links .icon {
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease;
-}
-#wrapper .user_links .link_group:hover .icon {
-  color: #9e371a;
-  transform: translateY(-1px) rotate(-6deg);
-}
-
-/* Respect reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   #wrapper .game_column::before,
   #wrapper section.collections::before {
@@ -2687,104 +2391,4 @@ body #wrapper {
   #wrapper .user_links .icon {
     transition: none;
   }
-}
-
-.custom-a span {
-  position: relative;
-  z-index: 1;
-}
-
-.custom-a a {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  border: 0;
-  background: transparent;
-}
-
-.custom-a a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  cursor: pointer;
-}
-
-.custom-a a:focus-visible {
-  outline: none;
-}
-
-.custom-a a:focus-visible::after {
-  outline: 2px solid #e2c374;
-  outline-offset: -3px;
-}
-
-/* Trigger lift + sheen on keyboard focus too */
-.custom-a:focus-within {
-  transform: translateY(-2px);
-  border-color: #3c2618;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 224, 175, 0.26),
-    inset 0 0 0 1px rgba(255, 224, 175, 0.08),
-    0 5px 10px rgba(24, 14, 6, 0.34);
-}
-
-.custom-a:focus-within::before {
-  transform: translateX(115%);
-}
-
-.custom-a:focus-within img {
-  transform: scale(1.04);
-}
-
-/* Replace yellow banner border with an overhanging walnut bar + wall depth */
-#profile_header {
-  position: relative;
-  z-index: 2;
-  background: #241710 !important;
-  border-bottom: 0 !important;
-  padding-bottom: 24px;
-  overflow: visible;
-  box-shadow: none;
-}
-
-#profile_header img {
-  display: block;
-}
-
-/* Stepped walnut overhang lip + recessed under-apron + cast wall shadow */
-#profile_header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 24px;
-  pointer-events: none;
-  background:
-    /* Subtle matte horizontal wood grain */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='24'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014 0.38' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08  0 0 0 0 0.04  0 0 0 0 0.02  0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E") 0 0 / 320px 24px repeat-x,
-    /* Top edge chamfer -> walnut slab fascia -> dark overhang crease -> recessed under-bar */
-    linear-gradient(
-      180deg,
-      #6e4b30 0px,
-      #563822 2px,
-      #442c1a 3px,
-      #362214 13px,
-      #29190e 15px,
-      #120a05 16px,
-      #26170d 18px,
-      #1d1109 22px,
-      #120a05 24px
-    ) 0 0 / 100% 100% no-repeat,
-    #362214;
-  box-shadow:
-    /* Subtle front catch-light & bottom edge darkening */
-    inset 0 1px 0 rgba(235, 194, 146, 0.24),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.58),
-    /* Tight contact shadow right under the bar */
-    0 2px 3px rgba(0, 0, 0, 0.8),
-    /* Deep overhang shadow cast down onto the sage wallpaper */
-    0 10px 18px -2px rgba(0, 0, 0, 0.6),
-    0 26px 40px -6px rgba(0, 0, 0, 0.48);
 }
